@@ -81,6 +81,10 @@ file = "config/sodium-shadowy-path-blocks-options.json"
 hash = "4773ede8076bdbcfb6b8ea3de058a56120aa7438ee6b25de297c10aa8f5ce393"
 
 [[files]]
+file = "config/styled-chat.json"
+hash = "163a4a44504cfc9b1f4e3641d086e091c1c0db877d8b5fe2367735d4c391b140"
+
+[[files]]
 file = "config/styledplayerlist/config.json"
 hash = "9bdf77c29f1c11c28520c765205adf403365945e302176029ca80ceca8cfcf51"
 
@@ -515,6 +519,11 @@ metafile = true
 [[files]]
 file = "mods/polydecorations.pw.toml"
 hash = "aa04914353199e2fb8914fde44ded9057209b830673df82b2c4c85bc21a2f210"
+metafile = true
+
+[[files]]
+file = "mods/polydex.pw.toml"
+hash = "fcb173033a4a25c77dd1340f656f606a62a12f738dc79113bd9170e76bb12a3b"
 metafile = true
 
 [[files]]
