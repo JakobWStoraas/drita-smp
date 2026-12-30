@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Drita Jule SMP - Lokalt Admin Dashboard (kjører kun på 127.0.0.1)
+Drita SMP - Lokalt Admin Dashboard (kjører kun på 127.0.0.1)
 Styrer Minecraft-serveren, backups, Chunky, BlueMap, spark og RCON over din lokale SSH-nøkkel.
 Ingen eksterne Python-pakker kreves.
 """
@@ -25,10 +25,11 @@ EXAMPLE_PATH = SCRIPTS_DIR / "admin-config.example.json"
 ICON_PATH = ROOT / "dist" / "icon.png"
 
 ALLOWED_CONTAINERS = {
-    "drita-jule-smp",
-    "drita-jule-backups",
-    "drita-jule-web",
-    "drita-jule-caddy",
+    "drita-smp",
+    "drita-smp-backups",
+    "drita-smp-web",
+    "drita-smp-admin",
+    "drita-smp-caddy",
 }
 
 ANSI_RE = re.compile(r"\x1B(?:[@-Z\\-_]|\[[0-?]*[ -/]*[@-~])")
@@ -95,13 +96,13 @@ def run_rcon(mc_command: str, timeout: int = 20) -> dict:
     if first_word in ("spark", "bluemap"):
         # Kjør via mc-send-to-console hvis pipe er aktiv, ellers rcon-cli, og les ferske logglinjer!
         remote = (
-            "BEFORE=$(sudo docker logs drita-jule-smp 2>&1 | wc -l); "
-            f"(sudo docker exec -u 1000 drita-jule-smp mc-send-to-console {quoted} 2>/dev/null "
-            f"|| sudo docker exec drita-jule-smp rcon-cli {quoted}); "
+            "BEFORE=$(sudo docker logs drita-smp 2>&1 | wc -l); "
+            f"(sudo docker exec -u 1000 drita-smp mc-send-to-console {quoted} 2>/dev/null "
+            f"|| sudo docker exec drita-smp rcon-cli {quoted}); "
             "sleep 1.2; "
-            "AFTER=$(sudo docker logs drita-jule-smp 2>&1 | wc -l); "
+            "AFTER=$(sudo docker logs drita-smp 2>&1 | wc -l); "
             "DIFF=$((AFTER - BEFORE)); "
-            "if [ \"$DIFF\" -gt 0 ]; then sudo docker logs --tail \"$DIFF\" drita-jule-smp 2>&1; fi"
+            'if [ "$DIFF" -gt 0 ]; then sudo docker logs --tail "$DIFF" drita-smp 2>&1; fi'
         )
         res = run_ssh(remote, timeout=timeout)
         # Filtrer vekk RCON connect/disconnect-støy fra svaret
@@ -113,7 +114,7 @@ def run_rcon(mc_command: str, timeout: int = 20) -> dict:
             res["stdout"] = "\n".join(lines).strip()
         return res
 
-    return run_ssh(f"sudo docker exec drita-jule-smp rcon-cli {quoted}", timeout=timeout)
+    return run_ssh(f"sudo docker exec drita-smp rcon-cli {quoted}", timeout=timeout)
 
 
 def get_overview() -> dict:
@@ -130,7 +131,7 @@ def get_overview() -> dict:
         "echo '===UPTIME===' && "
         "uptime -p && "
         "echo '===STATUS===' && "
-        "(sudo docker exec drita-jule-smp mc-monitor status --host localhost --port 25565 --json 2>/dev/null || echo '{}')"
+        "(sudo docker exec drita-smp mc-monitor status --host localhost --port 25565 --json 2>/dev/null || echo '{}')"
     )
     res = run_ssh(script, timeout=20)
     if not res["ok"] and not res["stdout"]:
@@ -275,7 +276,7 @@ print(json.dumps({'ok': True, 'players': players}))
 def build_motd_mcfunction(cfg: dict) -> str:
     if not cfg.get("enabled", True):
         return "# Join-MOTD er deaktivert\n"
-    title = str(cfg.get("title", "Velkommen til Drita Jule SMP!")).strip()
+    title = str(cfg.get("title", "Velkommen til Drita SMP!")).strip()
     lines = [str(ln).strip() for ln in cfg.get("lines", []) if str(ln).strip()]
     cmds = [
         'tellraw @s ""',
@@ -308,7 +309,7 @@ def get_join_motd() -> dict:
     return {
         "ok": True,
         "enabled": bool(data.get("enabled", True)),
-        "title": data.get("title", "Velkommen til Drita Jule SMP!"),
+        "title": data.get("title", "Velkommen til Drita SMP!"),
         "lines": data.get("lines", []),
     }
 
@@ -316,7 +317,7 @@ def get_join_motd() -> dict:
 def save_join_motd(cfg: dict) -> dict:
     clean_cfg = {
         "enabled": bool(cfg.get("enabled", True)),
-        "title": str(cfg.get("title", "Velkommen til Drita Jule SMP!")).strip(),
+        "title": str(cfg.get("title", "Velkommen til Drita SMP!")).strip(),
         "lines": [str(ln).strip() for ln in cfg.get("lines", []) if str(ln).strip()],
     }
     show_fn = build_motd_mcfunction(clean_cfg)
@@ -328,7 +329,7 @@ def save_join_motd(cfg: dict) -> dict:
         "dp = base / 'world' / 'datapacks' / 'drita_motd'\n"
         "(dp / 'data' / 'minecraft' / 'tags' / 'function').mkdir(parents=True, exist_ok=True)\n"
         "(dp / 'data' / 'drita_motd' / 'function').mkdir(parents=True, exist_ok=True)\n"
-        "(dp / 'pack.mcmeta').write_text(json.dumps({'pack': {'description': 'Drita Jule SMP - Velkomstmelding ved innlogging', 'pack_format': 101, 'min_format': [82, 0], 'max_format': [120, 0]}}, indent=2, ensure_ascii=False), encoding='utf-8')\n"
+        "(dp / 'pack.mcmeta').write_text(json.dumps({'pack': {'description': 'Drita SMP - Velkomstmelding ved innlogging', 'pack_format': 101, 'min_format': [82, 0], 'max_format': [120, 0]}}, indent=2, ensure_ascii=False), encoding='utf-8')\n"
         "(dp / 'data' / 'minecraft' / 'tags' / 'function' / 'load.json').write_text(json.dumps({'values': ['drita_motd:load']}, indent=2), encoding='utf-8')\n"
         "(dp / 'data' / 'minecraft' / 'tags' / 'function' / 'tick.json').write_text(json.dumps({'values': ['drita_motd:tick']}, indent=2), encoding='utf-8')\n"
         "(dp / 'data' / 'drita_motd' / 'function' / 'load.mcfunction').write_text('scoreboard objectives add drita_leave minecraft.custom:minecraft.leave_game\\nscoreboard objectives add drita_motd_delay dummy\\n', encoding='utf-8')\n"
@@ -341,7 +342,7 @@ def save_join_motd(cfg: dict) -> dict:
     remote = (
         f"echo {b64} | base64 -d | sudo python3 && "
         "sudo chown -R 1000:1000 ~/drita-jule-smp/server/data/world/datapacks/drita_motd ~/drita-jule-smp/server/data/config/drita-motd.json && "
-        "sudo docker exec drita-jule-smp rcon-cli 'reload'"
+        "sudo docker exec drita-smp rcon-cli 'reload'"
     )
     res = run_ssh(remote, timeout=25)
     return {"ok": res["ok"], "stdout": res["stdout"] or "Lagret og lastet inn på nytt!", "stderr": res["stderr"]}
@@ -620,7 +621,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       </label>
     </h2>
     <div class="input-row">
-      <input type="text" id="motd-title" placeholder="Overskrift, f.eks: Velkommen til Drita Jule SMP!" />
+      <input type="text" id="motd-title" placeholder="Overskrift, f.eks: Velkommen til Drita SMP!" />
     </div>
     <textarea id="motd-lines" rows="4" style="width:100%; background:rgba(0,0,0,0.35); border:1px solid var(--border); color:var(--text); padding:10px 12px; border-radius:10px; font-size:13px; font-family:inherit; resize:vertical; margin-bottom:10px;" placeholder="Én melding per linje..."></textarea>
     <div class="btn-group" style="margin-bottom:0;">
@@ -642,10 +643,11 @@ HTML_PAGE = r"""<!DOCTYPE html>
       <span>Live Server-logg</span>
       <span style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
         <select id="log-container" onchange="refreshLogs()" style="padding:5px 10px; font-size:12px;">
-          <option value="drita-jule-smp">drita-jule-smp (Minecraft)</option>
-          <option value="drita-jule-backups">drita-jule-backups</option>
-          <option value="drita-jule-web">drita-jule-web</option>
-          <option value="drita-jule-caddy">drita-jule-caddy</option>
+          <option value="drita-smp">drita-smp (Minecraft)</option>
+          <option value="drita-smp-backups">drita-smp-backups</option>
+          <option value="drita-smp-web">drita-smp-web</option>
+          <option value="drita-smp-caddy">drita-smp-caddy</option>
+          <option value="drita-smp-admin">drita-smp-admin</option>
         </select>
         <input type="text" id="log-filter" placeholder="Filtrer logg..." oninput="renderLogs()" style="width:150px; padding:5px 10px; font-size:12px;" />
         <label style="font-size:12px; color:var(--muted); text-transform:none; letter-spacing:0; display:flex; align-items:center; gap:5px; cursor:pointer;">
@@ -720,7 +722,7 @@ async function refreshOverview() {
       pList.textContent = "Ingen pålogget akkurat nå";
     }
 
-    const mc = d.containers.find(c => c.name === "drita-jule-smp");
+    const mc = d.containers.find(c => c.name === "drita-smp");
     document.getElementById("stat-mc-mem").textContent = mc ? mc.mem : "OFFLINE";
     document.getElementById("stat-mc-cpu").textContent = mc ? `CPU: ${mc.cpu} • ${mc.status}` : "Ikke kjørende";
 
@@ -1013,7 +1015,7 @@ class AdminHandler(BaseHTTPRequestHandler):
                     proc.kill()
         elif parsed.path == "/api/logs":
             qs = parse_qs(parsed.query)
-            container = qs.get("container", ["drita-jule-smp"])[0]
+            container = qs.get("container", ["drita-smp"])[0]
             if container not in ALLOWED_CONTAINERS:
                 self._send_json({"ok": False, "stderr": "Ugyldig container"}, 400)
                 return
@@ -1038,11 +1040,11 @@ class AdminHandler(BaseHTTPRequestHandler):
             action = str(body.get("action", ""))
             rdir = CFG.get("remote_dir", "~/drita-jule-smp/server")
             actions = {
-                "restart": ("sudo docker restart drita-jule-smp", 45),
-                "start": ("sudo docker start drita-jule-smp", 30),
-                "stop": ("sudo docker stop drita-jule-smp", 45),
-                "backup": ("sudo docker exec drita-jule-backups backup now", 120),
-                "deploy": (f"cd {rdir} && git pull && sudo docker compose up -d --force-recreate", 120),
+                "restart": ("sudo docker restart drita-smp", 45),
+                "start": ("sudo docker start drita-smp", 30),
+                "stop": ("sudo docker stop drita-smp", 45),
+                "backup": ("sudo docker exec drita-smp-backups backup now", 120),
+                "deploy": (f"cd {rdir} && git pull && sudo docker compose up -d --force-recreate --remove-orphans", 120),
             }
             if action not in actions:
                 self._send_json({"ok": False, "stderr": "Ukjent handling"}, 400)
@@ -1068,7 +1070,7 @@ def main():
 
     server = ThreadingHTTPServer(("127.0.0.1", port), AdminHandler)
     print("============================================================")
-    print("  Drita Jule SMP - Lokalt Admin Dashboard")
+    print("  Drita SMP - Lokalt Admin Dashboard")
     print(f"  URL: {url}")
     print(f"  Server: {CFG['user']}@{CFG['host']}")
     print("  Lukk dette vinduet for å stoppe dashboardet.")

@@ -257,7 +257,7 @@ def get_server_status() -> dict:
 # HTTP Request Handler
 # ---------------------------------------------------------------------------
 class DritaWebHandler(BaseHTTPRequestHandler):
-    server_version = "DritaJuleWeb/1.0"
+    server_version = "DritaSMPWeb/2.0"
 
     def log_message(self, format: str, *args) -> None:
         # Enkel, ryddig logg til stdout for docker logs
@@ -428,9 +428,9 @@ def main() -> None:
         sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
     server = ThreadingHTTPServer((HOST, PORT), DritaWebHandler)
-    print(f"[Drita Jule Web] Nettside kjorer pa http://{HOST}:{PORT}", flush=True)
-    print(f"[Drita Jule Web] Serveradresse: {SERVER_ADDRESS} | MC-status: {MC_HOST}:{MC_PORT}", flush=True)
-    print(f"[Drita Jule Web] Modpack-mappe: {MODPACKS_DIR.resolve()}", flush=True)
+    print(f"[Drita SMP Web] Nettside kjorer pa http://{HOST}:{PORT}", flush=True)
+    print(f"[Drita SMP Web] Serveradresse: {SERVER_ADDRESS} | MC-status: {MC_HOST}:{MC_PORT}", flush=True)
+    print(f"[Drita SMP Web] Modpack-mappe: {MODPACKS_DIR.resolve()}", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

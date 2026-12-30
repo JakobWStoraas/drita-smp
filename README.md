@@ -1,134 +1,187 @@
-# 🌲 Drita SMP 2.0 — Forever World (Minecraft 26.3 Fabric)
+<p align="center">
+  <img src="dist/icon.png" alt="Drita SMP Logo" width="140" />
+</p>
 
-Velkommen til repoet for **Drita SMP** – vår Forever World modpack, nettside (`https://mc.drita.no`), BlueMap 3D-kart (`https://mc.drita.no/map`) og server-infrastruktur for **Minecraft Java Edition 26.3 (Wilderness Bound)** på **Fabric** (`0.20.1`).
+<h1 align="center">Drita SMP — Self-Hosted Minecraft Platform & Modpack Pipeline</h1>
 
-Prosjektet er bygget for å kunne redigeres sømløst på både **Mac** og **stasjonær PC (Windows)** via GitHub, og produserer en 100 % Modrinth-kompatibel `.mrpack`-fil (klar for **Unlisted**-publisering på Modrinth med 1-klikks oppdateringer i Modrinth App).
+<p align="center">
+  A production-ready, self-hosted Minecraft Java Edition (<strong>26.3 Fabric</strong>) platform combining a reproducible <strong>Packwiz → Modrinth <code>.mrpack</code></strong> build pipeline, a <strong>zero-dependency Python web portal</strong>, a <strong>mobile-first PWA admin dashboard</strong> (Docker Engine Socket + native RCON/SLP), live <strong>BlueMap 3D rendering</strong>, automated backups, and automatic <strong>Caddy HTTPS</strong> — designed to run on ARM64 (Oracle Cloud Always Free) or any Linux VPS.
+</p>
 
----
-
-## 📁 Mappestruktur
-
-- **[`dist/Drita-SMP-2.0.0.mrpack`](dist/Drita-SMP-2.0.0.mrpack)** – Den ferdige Modrinth-modpacken (v2.0.0 med Serene Seasons, Tom's Simple Storage, Macaw's Suite, Nullscape, Friends&Foes, Universal Shops, Brewery m.m.).
-- **[`modpack/`](modpack/)** – Packwiz-prosjektet (`pack.toml`, `index.toml`, `mods/*.pw.toml`, `shaderpacks/*.pw.toml` og `config/`).
-- **[`server/datapacks/drita-woodcutting-26.3.zip`](server/datapacks/drita-woodcutting-26.3.zip)** – Server-side datapack med 442 woodcutting-oppskrifter i Stonecutter.
-- **[`web/`](web/)** – Nettsiden for `https://mc.drita.no` med live serverstatus, ett-klikks kopiering av serveradresse, Modrinth/direct `.mrpack`-nedlasting, 3D-kart, hurtigtaster og serverregler.
-- **[`server/`](server/)** – Docker Compose-oppsett (`itzg/minecraft-server:java25` + `itzg/mc-backup` + nettside med Caddy HTTPS) for **Oracle Cloud Always Free** (PAYG, 0 kr/mnd).
-- **[`scripts/build-mrpack.py`](scripts/build-mrpack.py)** – Kryssplattform Python-skript som gjenbygger `.mrpack`-filen når du endrer noe i `modpack/`.
-- **[`scripts/drita-admin.py`](scripts/drita-admin.py)** – Lokalt Admin Dashboard for Windows/Mac over SSH (status, RCON, logs, Join-MOTD, Serene Seasons, og 1-klikks nedlasting av verdens-backup til PC).
-
----
-
-## 🎮 Slik installerer du (og vennene dine) modpacken i Modrinth App
-
-1. Åpne **Modrinth App** (på Mac eller PC).
-2. Installer via Modrinth-linken på `https://mc.drita.no` (for 1-klikks automatisk oppdatering fremover), **eller** klikk `+` → **Import from file** og velg `dist/Drita-SMP-2.0.0.mrpack`.
-3. Modrinth laster automatisk ned Minecraft `26.3`, Fabric `0.20.1`, alle mods, shaders og konfigurasjoner!
-
-### Viktige Hurtigtaster i Spillet
-- **VeinMiner (Malm-årer):** Fungerer automatisk når du miner malm med hakke (bruk `/veinminer toggle` for å skru av/på).
-- **FallingTree (Trær):** Hugg nederste blokk på et tre med øks for å felle hele treet (hold **`Shift`** for én blokk).
-- **Carry On (Løfte kister/dyr):** Hold **`Shift` + høyreklikk** med tomme hender.
-- **Simple Voice Chat (Innstillinger & Mikrofon-test):** Trykk **`V`** inne i spillet.
-- **Skru på/av Shaders (Complementary Reimagined):** Trykk **`K`** inne i spillet.
-- **Verdenskart (Xaero's World Map):** Trykk **`M`** (høyreklikk for waypoints eller chunk-claims).
-- **Ryggsekk (Traveler's Backpack):** Trykk **`B`**.
-- **Zoom (Zoomify):** Hold inne **`C`** (scroll for mer zoom).
-- **Effortless Building:** Trykk **`Alt`** for byggemenyen i Survival.
+<p align="center">
+  <img src="https://img.shields.io/badge/Minecraft-26.3%20Fabric-34d399?style=for-the-badge&logo=minecraft&logoColor=white" alt="Minecraft 26.3 Fabric" />
+  <img src="https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker Compose" />
+  <img src="https://img.shields.io/badge/Python-3.12%20Stdlib-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.12" />
+  <img src="https://img.shields.io/badge/Caddy-Auto%20HTTPS-1F88C0?style=for-the-badge&logo=caddy&logoColor=white" alt="Caddy Auto HTTPS" />
+  <img src="https://img.shields.io/badge/Arch-ARM64%20%7C%20x86__64-f5c56b?style=for-the-badge" alt="ARM64 and x86_64" />
+</p>
 
 ---
 
-## 🌐 Forhåndsvise nettsiden lokalt
+## Architecture Overview
 
-Du kan teste nettsiden lokalt på Windows eller Mac uten å installere noe ekstra (krever kun Python 3):
-```bash
-python web/server.py
-```
-Åpne deretter `http://localhost:8080` i nettleseren.
+Every service is containerized in a single [`docker-compose.yml`](server/docker-compose.yml) stack behind a Caddy reverse proxy, with zero external Python packages required across the web portal, mobile admin panel, and modpack build tooling.
 
----
+```mermaid
+flowchart LR
+    MCClient["Minecraft Client<br/>(Modrinth App / Fabric)"] -->|TCP 25565 + Polymer AutoHost| MC
+    MCClient -->|UDP 24454 Voice| MC
+    Browser["Players & Admin<br/>(Desktop / Mobile PWA)"] -->|HTTPS 80/443| Caddy["drita-smp-caddy<br/>(Caddy 2 Auto-TLS)"]
 
-## 💻 Synkronisering mellom Mac og Stasjonær PC (GitHub)
+    Caddy -->|"/"| Web["drita-smp-web<br/>(Python 3.12 Portal)"]
+    Caddy -->|"/map/*"| MC["drita-smp<br/>(MC 26.3 Java 25 + BlueMap)"]
+    Caddy -->|"/admin/*"| Admin["drita-smp-admin<br/>(Mobile PWA Control Panel)"]
 
-Ikke bruk iCloud Drive på denne mappen – bruk **Git** (enten i terminalen eller via **GitHub Desktop**):
-
-1. **Når du setter deg ved maskinen (Mac eller PC):**
-   ```bash
-   git pull
-   ```
-2. **Hvis du gjør endringer i `modpack/config/` eller legger til mods:**
-   Kjør bygge-skriptet for å oppdatere `dist/Drita-Jule-SMP-1.0.0.mrpack`:
-   ```bash
-   python3 scripts/build-mrpack.py
-   ```
-3. **Lagre og send til den andre maskinen (og serveren):**
-   ```bash
-   git add .
-   git commit -m "Oppdatert modpack"
-   git push
-   ```
-4. **Oppdater på Oracle-serveren (oppdaterer både nettside-nedlastingen og serveren):**
-   ```bash
-   cd ~/drita-jule-smp && git pull
-   cd server && sudo docker compose up -d
-   ```
-
----
-
-## ☁️ Slik setter du opp serveren og nettsiden gratis på Oracle Cloud ("Always Free")
-
-Oracle Cloud gir deg en **VM.Standard.A1.Flex (ARM64)**-server med opptil **4 OCPU og 24 GB RAM helt gratis**.
-
-### Steg 1: Opprett serveren hos Oracle Cloud (eller Hetzner Cloud)
-1. Opprett en konto på [cloud.oracle.com](https://www.oracle.com/cloud/free/) (Velg hjemmeregion **Frankfurt** eller **Stockholm** for lavest ping til Norge).
-2. Gå til **Compute -> Instances -> Create Instance**:
-   - **Image:** Ubuntu 24.04 (eller 22.04) Minimal / Standard.
-   - **Shape:** Ampere (ARM) -> `VM.Standard.A1.Flex` -> Sett **4 OCPU** og **24 GB RAM**.
-   - **SSH Keys:** Last ned privatnøkkelen (`.key`) til Macen/PC-en din.
-3. **Åpne porter i Oracle VCN (Security List):**
-   - Gå til instansen din -> Klikk på **Subnet** -> **Default Security List** -> **Add Ingress Rules**:
-     - **Regel 1 (Minecraft):** Source CIDR `0.0.0.0/0`, Protocol `TCP`, Destination Port Range `25565`
-     - **Regel 2 (Voice Chat):** Source CIDR `0.0.0.0/0`, Protocol `UDP`, Destination Port Range `24454`
-     - **Regel 3 (Nettside HTTP):** Source CIDR `0.0.0.0/0`, Protocol `TCP`, Destination Port Range `80`
-     - **Regel 4 (Nettside HTTPS):** Source CIDR `0.0.0.0/0`, Protocol `TCP`, Destination Port Range `443`
-4. **Koble domenet `mc.drita.no` (DNS):**
-   - Opprett en **A-record** for `mc` på `drita.no` som peker på den offentlige IP-adressen til Oracle-instansen.
-   - *(Bruker du Cloudflare DNS? Sett `mc.drita.no` til **DNS only** / grå sky – ellers blokkeres Minecraft-trafikken!)*
-   - Da fungerer `mc.drita.no` både som serveradresse i Minecraft og som nettside på `https://mc.drita.no` (Caddy ordner HTTPS-sertifikat automatisk).
-
-*(Tips: Hvis Oracle avviser bankkortet ved registrering, gå til [Hetzner Cloud](https://www.hetzner.com/cloud), velg plassering **Helsinki** eller **Falkenstein**, og velg **CAX21 (8 GB RAM, ~65 kr/mnd)** eller **CAX31 (16 GB RAM)** – resten av oppsettet under er 100% identisk!)*
-
-### Steg 2: Kjør det automatiske oppsettsskriptet på serveren
-Logg inn på serveren med SSH fra Macen eller PC-en din:
-```bash
-ssh -i ~/Downloads/ssh-key.key ubuntu@<SERVER-IP>
+    Web -->|TCP SLP 25565| MC
+    Admin -->|Unix Socket API| DockerSock[("/var/run/docker.sock")]
+    Admin -->|TCP RCON 25575 / SLP / Pipe| MC
+    Backups["drita-smp-backups<br/>(itzg/mc-backup)"] -->|RCON Flush + Archive| MC
 ```
 
-Klon GitHub-repoet ditt og kjør oppstartsskriptet:
+---
+
+## Key Features
+
+### 1. Reproducible Modpack Pipeline (`modpack/` + `scripts/build-mrpack.py`)
+- **Declarative Packwiz Structure:** All 125+ mods, resource packs, and shaders are tracked as lightweight `.pw.toml` manifests pinned by SHA-512, SHA-1, and exact byte size.
+- **Zero-Dependency Builder:** [`scripts/build-mrpack.py`](scripts/build-mrpack.py) automatically fetches missing Modrinth metadata via the Modrinth REST API, updates SHA-256 hashes in `index.toml` & `pack.toml`, and packages a 100% Modrinth-compliant `.mrpack` (zero unverified override JARs, ready for Modrinth Unlisted/Public hosting with 1-click client updates).
+- **Curated Gameplay Stack (MC 26.3 Fabric):** *Serene Seasons* (4 dynamic seasons), *Tectonic*, *Nullscape* (End overhaul), *Tom's Simple Storage*, *Macaw's Building Suite*, *Farmer's Delight*, *Simple Voice Chat*, *Universal Shops*, *Brewery*, *PolyDecorations* + *Polydex* (server-side Polymer with AutoHost), *Open Parties and Claims*, *Ledger*, *spark*, *Chunky*, *BlueMap*, plus *Sodium / Lithium / Iris / Distant Horizons / C2ME*.
+- **Custom Server Datapack:** [`server/datapacks/drita-woodcutting-26.3.zip`](server/datapacks/drita-woodcutting-26.3.zip) adds 442 Stonecutter woodcutting recipes cleanly on the server side.
+
+### 2. Zero-Dependency Public Web Portal (`web/`)
+- Lightweight multi-threaded Python HTTP server (`http.server`) with no third-party dependencies.
+- **Native Minecraft SLP Ping:** Implements the binary Minecraft Server List Ping handshake (`VarInt` framing) over TCP with a 15-second TTL cache to display live online status and player counts without touching RCON.
+- **Automatic Modpack Distribution:** Dynamically inspects the latest `.mrpack` in `dist/` (reading version, mod count, and file size straight from `modrinth.index.json`) and supports linking directly to a Modrinth Unlisted/Public page (`MODRINTH_PACK_URL`) with direct `.mrpack` download fallback.
+- **Responsive UI:** One-click server address copy, live BlueMap 3D map shortcut (`/map/`), keybind reference, and OpenGraph tags for clean link previews.
+
+### 3. Mobile-First Admin Dashboard PWA (`admin/` + `scripts/drita-admin.py`)
+- **Accessible Anywhere (Phone & Desktop):** Hosted at `https://<your-domain>/admin/` as an installable **Progressive Web App (PWA)** with `manifest.json` and touch icons (`Add to Home Screen` on iOS/Android).
+- **Direct Docker Engine Socket Client:** Implements an HTTP-over-Unix-Socket client (`/var/run/docker.sock`) in pure Python stdlib to inspect container health, CPU/RAM stats, stream multiplexed container logs, start/stop/restart services, and trigger background backups — no Docker CLI or SSH keys inside the container.
+- **Native RCON + Console Pipe:** Executes Minecraft commands directly over TCP RCON and routes async commands (`spark`, `bluemap`) through the container's FIFO console pipe.
+- **Server Management Tools:** Live player playtime & death history (parsed from MC 26.3 `world/players/stats/`), live Join-MOTD datapack editor (reloads without restart), Serene Seasons controls, Chunky/BlueMap controls, and streaming `.tar.gz` world backup downloads straight to your browser.
+- **Hardened Security:** Constant-time password verification (`hmac.compare_digest`), signed `HttpOnly; Secure; SameSite=Strict` HMAC-SHA256 session cookies, per-IP brute-force rate limiting (5 attempts / 15 min), strict container allowlist, and `noindex` headers.
+- *(An optional local SSH-based desktop dashboard is also included in [`scripts/drita-admin.py`](scripts/drita-admin.py).)*
+
+---
+
+## Repository Structure
+
+```text
+.
+├── admin/                  # Containerized mobile-first Admin PWA (Docker Socket + RCON)
+│   └── server.py
+├── dist/                   # Built Modrinth .mrpack output & brand icon
+│   ├── Drita-SMP-2.0.0.mrpack
+│   └── icon.png
+├── modpack/                # Packwiz source (pack.toml, index.toml, *.pw.toml, configs)
+│   ├── config/             # Pre-configured mod & server configs (Serene Seasons, Polymer, etc.)
+│   ├── mods/               # Modrinth mod manifests
+│   ├── resourcepacks/      # Resource pack manifests
+│   └── shaderpacks/        # Shader manifests
+├── scripts/
+│   ├── build-mrpack.py     # Cross-platform .mrpack builder & SHA256 index updater
+│   └── drita-admin.py      # Optional local SSH desktop admin dashboard
+├── server/
+│   ├── Caddyfile           # Automatic HTTPS reverse proxy (/, /map/*, /admin/*)
+│   ├── docker-compose.yml  # Full 5-container stack (mc, backups, web, admin, caddy)
+│   ├── .env.example        # Environment configuration template
+│   ├── setup-oracle-server.sh # Ubuntu bootstrap & iptables/ufw firewall setup
+│   └── datapacks/          # Server-side datapacks (442 woodcutting recipes)
+└── web/                    # Public player portal & live Minecraft SLP status API
+    ├── server.py
+    └── static/             # HTML, CSS, JS frontend
+```
+
+---
+
+## Self-Hosting Quickstart
+
+Deploy the entire stack on **Oracle Cloud Always Free** (`VM.Standard.A1.Flex`, 4 ARM OCPU / 24 GB RAM) or any Linux VPS with Docker.
+
+### 1. Provision a Server & Open Ports
+Open the following inbound firewall rules on your cloud provider (e.g., Oracle VCN Security List / Hetzner Firewall):
+
+| Port | Protocol | Service |
+|---|---|---|
+| `25565` | TCP | Minecraft Java Server (+ Polymer AutoHost) |
+| `24454` | UDP | Simple Voice Chat (proximity audio) |
+| `80` | TCP | HTTP (Caddy ACME challenge & HTTPS redirect) |
+| `443` | TCP + UDP | HTTPS / HTTP3 (Web Portal, BlueMap 3D, Admin PWA) |
+
+Point an **A-record** from your domain (e.g. `mc.yourdomain.com`) to your server's public IPv4 address.
+> **Cloudflare DNS users:** Set the record to **DNS only** (grey cloud) so Minecraft TCP (`25565`) and Voice Chat UDP (`24454`) traffic are not blocked by Cloudflare's HTTP proxy.
+
+### 2. Clone & Configure Environment
 ```bash
-git clone https://github.com/<DITT-GITHUB-BRUKERNAVN>/drita-jule-smp.git
-cd drita-jule-smp/server
+git clone https://github.com/JakobWStoraas/drita-jule-smp.git drita-smp
+cd drita-smp/server
 cp .env.example .env
-nano .env   # Legg inn Minecraft-brukernavnet ditt i MC_OPS, og sjekk SITE_DOMAIN=mc.drita.no
+nano .env
+```
+
+Set your credentials and domain inside `server/.env`:
+```env
+MC_MEMORY=12G
+MC_OPS=YourMinecraftUsername
+ENABLE_WHITELIST=false
+RCON_PASSWORD=generate-a-strong-random-rcon-password
+SITE_DOMAIN=mc.yourdomain.com
+SERVER_ADDRESS=mc.yourdomain.com
+MODRINTH_PACK_URL=
+ADMIN_PASSWORD=generate-a-strong-random-admin-password
+```
+
+### 3. Bootstrap & Launch
+```bash
 chmod +x setup-oracle-server.sh
 ./setup-oracle-server.sh
 ```
 
-### Steg 3: Forhåndsgenerer verdenen med Chunky (Anbefales!)
-Når serveren har startet første gang (følg med via `sudo docker logs -f drita-jule-smp`), kjør disse to kommandoene for å generere en stor radius rundt spawn på forhånd, så dere aldri opplever lag når dere utforsker Tectonic-fjellene:
+The script installs Docker (if missing), configures `iptables`/`ufw`, and starts all 5 containers (`drita-smp`, `drita-smp-backups`, `drita-smp-web`, `drita-smp-admin`, `drita-smp-caddy`):
+
+- **Player Portal:** `https://mc.yourdomain.com/`
+- **Live 3D Map (BlueMap):** `https://mc.yourdomain.com/map/`
+- **Mobile Admin PWA:** `https://mc.yourdomain.com/admin/` *(installable to your phone Home Screen)*
+
+### 4. Optional: Server-Side Datapack & Chunk Pre-Generation
+Once the world initializes (`sudo docker logs -f drita-smp`), copy the woodcutting datapack and pre-generate chunks around spawn with Chunky:
+
 ```bash
-sudo docker exec drita-jule-smp rcon-cli chunky radius 4000
-sudo docker exec drita-jule-smp rcon-cli chunky start
+cp datapacks/drita-woodcutting-26.3.zip data/world/datapacks/
+sudo chown 1000:1000 data/world/datapacks/drita-woodcutting-26.3.zip
+sudo docker exec drita-smp rcon-cli reload
+
+# Pre-generate a 4000-block radius around spawn
+sudo docker exec drita-smp rcon-cli chunky radius 4000
+sudo docker exec drita-smp rcon-cli chunky start
 ```
 
 ---
 
-## 📦 Alle inkluderte Mods og Shaders (Minecraft 26.3 Fabric)
+## Customizing the Modpack
 
-| Kategori | Inkluderte Mods (`26.3` Fabric) |
-| :--- | :--- |
-| **Vinter & Verden** | **Drita Jule Winter Mode** *(Snø i alle vanlige biomer, tørre ørkener/savanner)*, **Tectonic** *(Dramatiske fjell og elver)*, **Towns and Towers**, **Dungeons and Taverns** |
-| **Juledekor & Kos** | **DecorationX: Christmas** *(235+ 3D-juleblokker, peiser, lenestoler, trær, gaver)*, **Macaw's Holidays**, **Macaw's Furniture**, **Farmer's Delight Refabricated**, **Storage Delight**, **Simple Hats** |
-| **Mindre Grinding (QoL)** | **VeinMiner** *(Hold `§`/`~` for trær og malm)*, **Waystones**, **Traveler's Backpack**, **Universal Graves** *(Gravsteiner)*, **Lootr** *(Egen loot i kister)*, **Just Enough Items (JEI)**, **Jade**, **AppleSkin** |
-| **Sosialt & Kart** | **Simple Voice Chat** *(Proximity Voice)*, **Xaero's Minimap**, **Xaero's World Map** |
-| **Visuelt, Lyd & Shaders** | **Iris Shaders** + **Complementary Shaders - Reimagined**, **Distant Horizons** *(LOD)*, **Particle Rain** *(Snøflak i vinden)*, **LambDynamicLights**, **Presence Footsteps**, **AmbientSounds**, **Fresh Animations** |
-| **Ytelse & Server** | **Sodium**, **Lithium**, **FerriteCore**, **ImmediatelyFast**, **Entity Culling**, **Chunky** *(Pre-generator)*, **Mod Menu** |
+Whenever you add/remove `.pw.toml` files in `modpack/` or edit configs in `modpack/config/`:
+
+1. **Rebuild the `.mrpack` and Packwiz hashes** (requires only Python 3):
+   ```bash
+   python scripts/build-mrpack.py
+   ```
+2. **Test locally** by importing `dist/Drita-SMP-<version>.mrpack` into [Modrinth App](https://modrinth.com/app), or preview the web portal locally with:
+   ```bash
+   python web/server.py
+   ```
+3. **Deploy updates** by pushing to Git and pulling on your server:
+   ```bash
+   cd ~/drita-smp && git pull
+   cd server && sudo docker compose up -d --force-recreate --remove-orphans
+   ```
+4. *(Optional)* Upload `dist/Drita-SMP-<version>.mrpack` to Modrinth as an **Unlisted** or **Public** modpack and set `MODRINTH_PACK_URL` in `server/.env` so players receive native 1-click updates directly inside Modrinth App.
+
+---
+
+## Security Considerations
+
+- **No Secrets in Git:** `server/.env` and `scripts/admin-config.json` are strictly `.gitignore`d. Only sanitized `.example` templates are committed.
+- **Disabled by Default:** The `/admin/` panel refuses all logins (`503`) unless `ADMIN_PASSWORD` is explicitly configured in `server/.env`.
+- **Docker Socket Scoping:** The admin container validates every container target against an explicit allowlist and uses constant-time credential verification with IP-based brute-force protection.
+- **Automated Backups:** `drita-smp-backups` performs RCON-flushed daily world snapshots with configurable retention (`PRUNE_BACKUPS_DAYS=3`) and supports on-demand streaming downloads via the Admin PWA for off-site archival.

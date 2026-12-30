@@ -1,12 +1,12 @@
 # ============================================================================
-# DRITA SMP 2.0 (Forever World) - Docker Compose (Minecraft 26.3 Fabric)
-# Fungerer identisk på Oracle Cloud Always Free (ARM64) og Hetzner Cloud (x86/ARM)
+# DRITA SMP — Docker Compose Stack (Minecraft 26.3 Fabric)
+# Cross-platform: Oracle Cloud Always Free (ARM64) & any x86_64/ARM64 Linux VPS
 # ============================================================================
 
 services:
   mc:
     image: itzg/minecraft-server:java25
-    container_name: drita-jule-smp
+    container_name: drita-smp
     restart: unless-stopped
     tty: true
     stdin_open: true
@@ -16,18 +16,17 @@ services:
     environment:
       EULA: "TRUE"
 
-      # --- Modrinth Modpack-installasjon direkte fra dist/.mrpack ---
-      # TYPE=MODRINTH leser Minecraft 26.3 + Fabric 0.20.1 + mods/overrides direkte fra .mrpack
+      # --- Modrinth Modpack installation directly from dist/.mrpack ---
       TYPE: "MODRINTH"
       MODRINTH_MODPACK: "/modpacks/Drita-SMP-2.0.0.mrpack"
 
-      # --- Ytelse & RAM (Juster MEMORY i .env ved behov, standard 12G) ---
+      # --- Memory & JVM tuning (adjust MC_MEMORY in server/.env) ---
       MEMORY: "${MC_MEMORY:-12G}"
       USE_AIKAR_FLAGS: "true"
 
-      # --- Server-innstillinger for Drita SMP (Forever World) ---
-      SERVER_NAME: "Drita SMP"
-      MOTD: "\u00a72\u2726 \u00a7a\u00a7lDRITA SMP \u00a7r\u00a72\u2726 \u00a78[\u00a7ev2.0.0\u00a78]\n\u00a77Forever World \u00a78\u00b7 \u00a7f4 \u00e5rstider, butikker & brygging"
+      # --- Server properties ---
+      SERVER_NAME: "${SERVER_NAME:-Drita SMP}"
+      MOTD: "${SERVER_MOTD:-\u00a72\u2726 \u00a7a\u00a7lDRITA SMP \u00a7r\u00a72\u2726 \u00a78[\u00a7ev2.0.0\u00a78]\n\u00a77Forever World \u00a78\u00b7 \u00a7f4 \u00e5rstider, butikker & brygging}"
       ICON: "/modpacks/icon.png"
       OVERRIDE_ICON: "TRUE"
       DIFFICULTY: "normal"
@@ -40,25 +39,25 @@ services:
       ONLINE_MODE: "true"
       PAUSE_WHEN_EMPTY_SECONDS: "0"
 
-      # --- Whitelist & Admin (Whitelist AV - beskyttet med Ledger & Claims) ---
+      # --- Access control & Operators ---
       OVERRIDE_SERVER_PROPERTIES: "true"
-      ENABLE_WHITELIST: "false"
-      ENFORCE_WHITELIST: "false"
+      ENABLE_WHITELIST: "${ENABLE_WHITELIST:-false}"
+      ENFORCE_WHITELIST: "${ENABLE_WHITELIST:-false}"
       OPS: "${MC_OPS:-}"
 
-      # --- RCON & Konsoll-pipe (RCON for backups, pipe for spark/konsollkommandoer) ---
+      # --- RCON & Console Pipe (for backups, admin panel & async commands) ---
       ENABLE_RCON: "true"
-      RCON_PASSWORD: "${RCON_PASSWORD:-dritajulesmp2026}"
+      RCON_PASSWORD: "${RCON_PASSWORD:-changeme_rcon_password}"
       RCON_PORT: "25575"
       CREATE_CONSOLE_IN_PIPE: "true"
-      TZ: "Europe/Oslo"
+      TZ: "${TZ:-Europe/Oslo}"
     volumes:
       - ./data:/data
       - ../dist:/modpacks:ro
 
   backups:
     image: itzg/mc-backup
-    container_name: drita-jule-backups
+    container_name: drita-smp-backups
     restart: unless-stopped
     depends_on:
       - mc
@@ -70,37 +69,67 @@ services:
       EXCLUDES: "*.jar,cache,logs,bluemap"
       RCON_HOST: "mc"
       RCON_PORT: "25575"
-      RCON_PASSWORD: "${RCON_PASSWORD:-dritajulesmp2026}"
+      RCON_PASSWORD: "${RCON_PASSWORD:-changeme_rcon_password}"
       PAUSE_IF_NO_PLAYERS: "true"
-      TZ: "Europe/Oslo"
+      TZ: "${TZ:-Europe/Oslo}"
     volumes:
       - ./data:/data:ro
       - ./backups:/backups
 
   web:
     image: python:3.12-alpine
-    container_name: drita-jule-web
+    container_name: drita-smp-web
     restart: unless-stopped
     command: ["python", "-u", "/app/server.py"]
     environment:
       PORT: "8080"
-      SERVER_ADDRESS: "${SERVER_ADDRESS:-mc.drita.no}"
+      SERVER_ADDRESS: "${SERVER_ADDRESS:-mc.example.com}"
       SITE_URL: "${SITE_URL:-}"
       MODRINTH_PACK_URL: "${MODRINTH_PACK_URL:-}"
       MC_HOST: "mc"
       MC_PORT: "25565"
       MODPACKS_DIR: "/modpacks"
-      TZ: "Europe/Oslo"
+      TZ: "${TZ:-Europe/Oslo}"
     volumes:
       - ../web:/app:ro
       - ../dist:/modpacks:ro
 
+  admin:
+    image: python:3.12-alpine
+    container_name: drita-smp-admin
+    restart: unless-stopped
+    depends_on:
+      - mc
+    command: ["python", "-u", "/app/server.py"]
+    environment:
+      PORT: "8090"
+      MC_CONTAINER: "drita-smp"
+      BACKUP_CONTAINER: "drita-smp-backups"
+      WEB_CONTAINER: "drita-smp-web"
+      ADMIN_CONTAINER: "drita-smp-admin"
+      CADDY_CONTAINER: "drita-smp-caddy"
+      MC_HOST: "mc"
+      MC_PORT: "25565"
+      RCON_PORT: "25575"
+      RCON_PASSWORD: "${RCON_PASSWORD:-changeme_rcon_password}"
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:-}"
+      SITE_DOMAIN: "${SITE_DOMAIN:-:80}"
+      SERVER_ADDRESS: "${SERVER_ADDRESS:-mc.example.com}"
+      TZ: "${TZ:-Europe/Oslo}"
+    volumes:
+      - ../admin:/app:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./data:/mcdata
+      - ./backups:/backups:ro
+      - ../dist:/modpacks:ro
+
   caddy:
     image: caddy:2-alpine
-    container_name: drita-jule-caddy
+    container_name: drita-smp-caddy
     restart: unless-stopped
     depends_on:
       - web
+      - admin
     ports:
       - "80:80/tcp"
       - "443:443/tcp"

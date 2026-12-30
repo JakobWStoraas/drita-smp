@@ -1,25 +1,24 @@
 #!/usr/bin/env bash
 # ============================================================================
-# DRITA JULE SMP - Automatisk oppsett for Oracle Cloud (Ubuntu) & Hetzner Cloud
-# Kjør dette skriptet på den nye Linux-serveren:
+# Drita SMP — Automated Bootstrap for Ubuntu Linux (Oracle Cloud / Any VPS)
+# Usage:
 #   chmod +x setup-oracle-server.sh && ./setup-oracle-server.sh
 # ============================================================================
 set -euo pipefail
 
-echo "🎄 Starter oppsett av Drita Jule SMP Server (Minecraft 26.3 Fabric)..."
+echo "🌲 Starting Drita SMP Server bootstrap (Minecraft 26.3 Fabric)..."
 
-# 1. Installer Docker og Git hvis det ikke allerede finnes
+# 1. Install Docker & Git if missing
 if ! command -v docker &> /dev/null; then
-    echo "📦 Installerer Docker..."
+    echo "📦 Installing Docker..."
     sudo apt-get update -y
     sudo apt-get install -y ca-certificates curl gnupg git
     curl -fsSL https://get.docker.com | sudo sh
     sudo usermod -aG docker "$USER" || true
 fi
 
-# 2. Åpne brannmur-porter i Linux (VIKTIG på Oracle Cloud Ubuntu-instanser!)
-# Oracle Cloud har strenge iptables-regler som blokkerer porter selv om du åpner i nettleseren.
-echo "🔓 Åpner brannmur-porter for Minecraft (25565/tcp), Voice Chat (24454/udp) og Nettside (80/443)..."
+# 2. Open required firewall ports (critical on Oracle Cloud Ubuntu images)
+echo "🔓 Opening firewall ports: Minecraft (25565/tcp), Voice Chat (24454/udp), Web/HTTPS (80/443)..."
 sudo iptables -I INPUT -p tcp --dport 25565 -j ACCEPT
 sudo iptables -I INPUT -p udp --dport 24454 -j ACCEPT
 sudo iptables -I INPUT -p tcp --dport 80 -j ACCEPT
@@ -36,32 +35,32 @@ if command -v ufw &> /dev/null; then
     sudo ufw allow 443/udp || true
 fi
 
-# 3. Opprett .env hvis den ikke finnes
+# 3. Create .env from template if missing
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
 if [ ! -f .env ]; then
     cp .env.example .env
-    echo "⚠️  Opprettet server/.env fra malen. Husk å legge inn brukernavn i MC_OPS og MC_WHITELIST!"
+    echo "⚠️  Created server/.env from template. Edit server/.env to set MC_OPS, RCON_PASSWORD, ADMIN_PASSWORD and SITE_DOMAIN!"
 fi
 
-# 4. Start serveren med Docker Compose
-echo "🚀 Starter Drita Jule SMP, Backup-container og Nettside (Caddy + Web)..."
+# 4. Launch full Docker Compose stack
+echo "🚀 Starting Minecraft, Backups, Web Portal, Mobile Admin Panel & Caddy HTTPS..."
 sudo docker compose up -d
 
 echo ""
 echo "============================================================================"
-echo "✅ Drita Jule SMP og nettsiden starter nå opp i bakgrunnen!"
+echo "✅ Drita SMP stack is starting up!"
 echo "============================================================================"
-echo "🌐 Nettside: https://mc.drita.no (husk A-record i DNS og port 80/443 i Oracle VCN!)"
-echo "📌 Sjekk oppstartsloggen:"
-echo "   sudo docker logs -f drita-jule-smp"
-echo "   sudo docker logs -f drita-jule-caddy"
+echo "🌐 Web Portal : https://<your-domain>/"
+echo "🗺️ 3D Map     : https://<your-domain>/map/"
+echo "📱 Admin PWA  : https://<your-domain>/admin/"
 echo ""
-echo "📌 Når serveren er klar, forhåndsgenerer verdenen med Chunky (så dere slipper lag):"
-echo "   sudo docker exec drita-jule-smp rcon-cli chunky radius 4000"
-echo "   sudo docker exec drita-jule-smp rcon-cli chunky start"
+echo "📌 Follow startup logs:"
+echo "   sudo docker logs -f drita-smp"
+echo "   sudo docker logs -f drita-smp-caddy"
 echo ""
-echo "📌 Legg til en venn på Whitelist:"
-echo "   sudo docker exec drita-jule-smp rcon-cli whitelist add Brukernavn"
+echo "📌 Optional: Pre-generate chunks with Chunky:"
+echo "   sudo docker exec drita-smp rcon-cli chunky radius 4000"
+echo "   sudo docker exec drita-smp rcon-cli chunky start"
 echo "============================================================================"
