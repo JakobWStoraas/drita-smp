@@ -1,0 +1,28 @@
+{
+  "style_name": "Fjell & Stein",
+  "update_tick_time": 12,
+  "list_header": {
+    "change_rate": 8,
+    "values": [
+      [
+        "",
+        "<gr:#e2e8f0:#94a3b8:#e2e8f0><bold>⛰  DRITA SMP  ⛰</bold></gr>",
+        "<color:#475569><strikethrough>        </strikethrough></color> <color:#cbd5e1>%server:online%/%server:max_players% spillere</color> <color:#475569><strikethrough>        </strikethrough></color>",
+        ""
+      ]
+    ]
+  },
+  "list_footer": {
+    "change_rate": 20,
+    "values": [
+      [
+        "",
+        "<color:#475569><strikethrough>                              </strikethrough></color>",
+        "<color:#94a3b8>TPS:</color> %server:tps_colored% <color:#475569>│</color> <color:#94a3b8>Ping:</color> <color:#e2e8f0>%player:ping%ms</color> <color:#475569>│</color> <color:#94a3b8>Tid:</color> <color:#ffffff>%world:time%</color>",
+        "<color:#e2e8f0>mc.drita.no</color> <color:#475569>·</color> <color:#94a3b8>mc.drita.no/map</color>",
+        ""
+      ]
+    ]
+  },
+  "hidden_in_commands": false
+}

@@ -6,20 +6,20 @@
     "values": [
       [
         "",
-        "<gr:#2ee59d:#4be1ff:#a855f7><bold>✦  DRITA JULE SMP  ✦</bold></gr>",
-        "<color:#4b6a8a><strikethrough>        </strikethrough></color> <color:#67d3ff>❄ %server:online%/%server:max_players% spillere ❄</color> <color:#4b6a8a><strikethrough>        </strikethrough></color>",
+        "<gr:#2ee59d:#4be1ff:#a855f7><bold>✦  DRITA SMP  ✦</bold></gr>",
+        "<color:#4b6a8a><strikethrough>        </strikethrough></color> <color:#67d3ff>✦ %server:online%/%server:max_players% spillere ✦</color> <color:#4b6a8a><strikethrough>        </strikethrough></color>",
         ""
       ],
       [
         "",
-        "<gr:#4be1ff:#a855f7:#2ee59d><bold>✦  DRITA JULE SMP  ✦</bold></gr>",
-        "<color:#4b6a8a><strikethrough>        </strikethrough></color> <color:#2ee59d>❄ %server:online%/%server:max_players% spillere ❄</color> <color:#4b6a8a><strikethrough>        </strikethrough></color>",
+        "<gr:#4be1ff:#a855f7:#2ee59d><bold>✦  DRITA SMP  ✦</bold></gr>",
+        "<color:#4b6a8a><strikethrough>        </strikethrough></color> <color:#2ee59d>✦ %server:online%/%server:max_players% spillere ✦</color> <color:#4b6a8a><strikethrough>        </strikethrough></color>",
         ""
       ],
       [
         "",
-        "<gr:#a855f7:#2ee59d:#4be1ff><bold>✦  DRITA JULE SMP  ✦</bold></gr>",
-        "<color:#4b6a8a><strikethrough>        </strikethrough></color> <color:#c084fc>❄ %server:online%/%server:max_players% spillere ❄</color> <color:#4b6a8a><strikethrough>        </strikethrough></color>",
+        "<gr:#a855f7:#2ee59d:#4be1ff><bold>✦  DRITA SMP  ✦</bold></gr>",
+        "<color:#4b6a8a><strikethrough>        </strikethrough></color> <color:#c084fc>✦ %server:online%/%server:max_players% spillere ✦</color> <color:#4b6a8a><strikethrough>        </strikethrough></color>",
         ""
       ]
     ]

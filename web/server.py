@@ -33,6 +33,7 @@ PORT = int(os.environ.get("PORT", "8080"))
 HOST = os.environ.get("HOST", "0.0.0.0")
 SERVER_ADDRESS = os.environ.get("SERVER_ADDRESS", "mc.drita.no").strip() or "mc.drita.no"
 SITE_URL = os.environ.get("SITE_URL", "").strip().rstrip("/")
+MODRINTH_PACK_URL = os.environ.get("MODRINTH_PACK_URL", "").strip()
 MC_HOST = os.environ.get("MC_HOST", "mc").strip()
 MC_PORT = int(os.environ.get("MC_PORT", "25565"))
 MODPACKS_DIR = Path(os.environ.get("MODPACKS_DIR", str(DEFAULT_DIST_DIR)))
@@ -84,9 +85,9 @@ def get_modpack_info() -> dict | None:
 
     info = {
         "filename": mrpack_path.name,
-        "name": "Drita Jule SMP",
-        "version": "1.0.0",
-        "summary": "Koselig Jule-SMP med evig vinter, juledekor og QoL",
+        "name": "Drita SMP",
+        "version": "2.0.0",
+        "summary": "Forever World SMP med ekte 4 årstider, spillerbutikker, brygging, Tom's Storage og QoL",
         "mcVersion": "26.3",
         "fabricVersion": "0.20.1",
         "sizeBytes": stat.st_size,
@@ -95,6 +96,7 @@ def get_modpack_info() -> dict | None:
         "resourcePackCount": 0,
         "shaderPackCount": 0,
         "downloadUrl": "/download/latest.mrpack",
+        "modrinthUrl": MODRINTH_PACK_URL,
         "updatedAt": datetime.fromtimestamp(stat.st_mtime, tz=timezone.utc).isoformat(),
     }
 

@@ -1,10 +1,10 @@
 {
   "config_version": 2,
-  "__comment": "Drita Jule SMP - Styled Player List konfigurasjon",
-  "default_style": "jule_lys",
+  "__comment": "Drita SMP - Styled Player List konfigurasjon (Nordisk Forever World)",
+  "default_style": "nordisk_skog",
   "messages": {
-    "switch": "<color:#7be7ff>❄</color> TAB-stil endret til: <color:#ffd166><bold>${style}</bold></color>",
-    "unknown": "<red>Fant ikke den stilen! Prøv: jule_lys, nordlys, nisse, snofall eller minimal.</red>",
+    "switch": "<color:#34d399>✦</color> TAB-stil endret til: <color:#f5c56b><bold>${style}</bold></color>",
+    "unknown": "<red>Fant ikke den stilen! Prøv: nordisk_skog, nordlys, fjell eller minimal.</red>",
     "no_permission": "<red>Du har ikke tilgang til denne stilen!</red>"
   },
   "player": {

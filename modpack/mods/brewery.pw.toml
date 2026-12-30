@@ -1,0 +1,15 @@
+name = "Patbox's Brewery"
+filename = "brewery-0.17.1+26.3.jar"
+side = "server"
+
+[download]
+url = "https://cdn.modrinth.com/data/nr7cSJlY/versions/TMhh71om/brewery-0.17.1%2B26.3.jar"
+hash-format = "sha512"
+hash = "4ff7906dfae81935ed14fc8de5dda436bb473ced3ff8e4065046435d2ea7fce9e461344ea10b60f14537ce9270898d681ac8158db06f04d7f0ac591170909e76"
+sha1 = "64701b28e1b28987993bfd0280ea4e540b8ecf68"
+size = 734069
+
+[update]
+[update.modrinth]
+mod-id = "nr7cSJlY"
+version = "TMhh71om"

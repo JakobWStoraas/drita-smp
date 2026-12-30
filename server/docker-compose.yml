@@ -1,5 +1,5 @@
 # ============================================================================
-# DRITA JULE SMP - Docker Compose (Minecraft 26.3 Fabric)
+# DRITA SMP 2.0 (Forever World) - Docker Compose (Minecraft 26.3 Fabric)
 # Fungerer identisk på Oracle Cloud Always Free (ARM64) og Hetzner Cloud (x86/ARM)
 # ============================================================================
 
@@ -11,7 +11,7 @@ services:
     tty: true
     stdin_open: true
     ports:
-      - "25565:25565/tcp"   # Minecraft Java Server
+      - "25565:25565/tcp"   # Minecraft Java Server (+ Polymer AutoHost)
       - "24454:24454/udp"   # Simple Voice Chat (Proximity Voice)
     environment:
       EULA: "TRUE"
@@ -19,15 +19,15 @@ services:
       # --- Modrinth Modpack-installasjon direkte fra dist/.mrpack ---
       # TYPE=MODRINTH leser Minecraft 26.3 + Fabric 0.20.1 + mods/overrides direkte fra .mrpack
       TYPE: "MODRINTH"
-      MODRINTH_MODPACK: "/modpacks/Drita-Jule-SMP-1.0.0.mrpack"
+      MODRINTH_MODPACK: "/modpacks/Drita-SMP-2.0.0.mrpack"
 
       # --- Ytelse & RAM (Juster MEMORY i .env ved behov, standard 12G) ---
       MEMORY: "${MC_MEMORY:-12G}"
       USE_AIKAR_FLAGS: "true"
 
-      # --- Server-innstillinger for Drita Jule SMP ---
-      SERVER_NAME: "Drita Jule SMP"
-      MOTD: "\u00a7b\u2744 \u00a7lDRITA JULE SMP \u00a7r\u00a7b\u2744\n\u00a7fVelkommen til julens koseligste server!"
+      # --- Server-innstillinger for Drita SMP (Forever World) ---
+      SERVER_NAME: "Drita SMP"
+      MOTD: "\u00a72\u2726 \u00a7a\u00a7lDRITA SMP \u00a7r\u00a72\u2726 \u00a78[\u00a7ev2.0.0\u00a78]\n\u00a77Forever World \u00a78\u00b7 \u00a7f4 \u00e5rstider, butikker & brygging"
       ICON: "/modpacks/icon.png"
       OVERRIDE_ICON: "TRUE"
       DIFFICULTY: "normal"
@@ -63,10 +63,10 @@ services:
     depends_on:
       - mc
     environment:
-      BACKUP_NAME: "drita-jule-smp"
+      BACKUP_NAME: "drita-smp"
       BACKUP_INTERVAL: "24h"
       INITIAL_DELAY: "10m"
-      PRUNE_BACKUPS_DAYS: "7"
+      PRUNE_BACKUPS_DAYS: "3"
       EXCLUDES: "*.jar,cache,logs,bluemap"
       RCON_HOST: "mc"
       RCON_PORT: "25575"
@@ -86,6 +86,7 @@ services:
       PORT: "8080"
       SERVER_ADDRESS: "${SERVER_ADDRESS:-mc.drita.no}"
       SITE_URL: "${SITE_URL:-}"
+      MODRINTH_PACK_URL: "${MODRINTH_PACK_URL:-}"
       MC_HOST: "mc"
       MC_PORT: "25565"
       MODPACKS_DIR: "/modpacks"

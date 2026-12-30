@@ -5,7 +5,10 @@
   const statusText = document.getElementById("status-text");
   const serverAddressEl = document.getElementById("server-address");
   const downloadBtn = document.getElementById("download-btn");
+  const downloadBtnTitle = document.getElementById("download-btn-title");
   const downloadFilenameEl = document.getElementById("download-filename");
+  const fallbackDownloadLink = document.getElementById("fallback-download-link");
+  const step2Link = document.getElementById("step-2-link");
   const packMetaHintEl = document.getElementById("pack-meta-hint");
   const metaMc = document.getElementById("meta-mc");
   const metaFabric = document.getElementById("meta-fabric");
@@ -85,17 +88,38 @@
     if (metaMods && pack.modCount) metaMods.textContent = String(pack.modCount);
     if (metaVersion && pack.version) metaVersion.textContent = `v${pack.version}`;
 
-    if (downloadFilenameEl && pack.filename) {
-      downloadFilenameEl.textContent = pack.sizeFormatted
-        ? `${pack.filename} • ${pack.sizeFormatted}`
-        : pack.filename;
-    }
     if (packMetaHintEl) {
-      packMetaHintEl.textContent = `v${pack.version} • ${pack.sizeFormatted || "Klar"}`;
+      packMetaHintEl.textContent = pack.modrinthUrl
+        ? `v${pack.version} • 1-klikks Update på Modrinth`
+        : `v${pack.version} • ${pack.sizeFormatted || "Klar"}`;
     }
-    if (downloadBtn && pack.downloadUrl) {
+
+    if (pack.modrinthUrl && downloadBtn) {
+      downloadBtn.href = pack.modrinthUrl;
+      downloadBtn.removeAttribute("download");
+      downloadBtn.target = "_blank";
+      downloadBtn.rel = "noopener noreferrer";
+      if (downloadBtnTitle) downloadBtnTitle.textContent = "Installer via Modrinth (Auto-Update)";
+      if (downloadFilenameEl) downloadFilenameEl.textContent = `Drita SMP v${pack.version} • 1-klikks oppdatering`;
+      if (fallbackDownloadLink && pack.downloadUrl) {
+        fallbackDownloadLink.href = pack.downloadUrl;
+        fallbackDownloadLink.setAttribute("download", pack.filename || "Drita-SMP.mrpack");
+        fallbackDownloadLink.hidden = false;
+      }
+      if (step2Link) {
+        step2Link.href = pack.modrinthUrl;
+        step2Link.removeAttribute("download");
+        step2Link.target = "_blank";
+        step2Link.rel = "noopener noreferrer";
+      }
+    } else if (downloadBtn && pack.downloadUrl) {
       downloadBtn.href = pack.downloadUrl;
-      downloadBtn.setAttribute("download", pack.filename || "Drita-Jule-SMP.mrpack");
+      downloadBtn.setAttribute("download", pack.filename || "Drita-SMP.mrpack");
+      if (downloadFilenameEl && pack.filename) {
+        downloadFilenameEl.textContent = pack.sizeFormatted
+          ? `${pack.filename} • ${pack.sizeFormatted}`
+          : pack.filename;
+      }
     }
   }
 
@@ -129,22 +153,36 @@
   }
 
   // -------------------------------------------------------------------------
-  // Subtil snøfall-animasjon med av/på-knapp
+  // Subtile nordiske ildfluer i bakgrunnen med av/på-knapp
   // -------------------------------------------------------------------------
-  function setupSnowfall() {
-    const canvas = document.getElementById("snow-canvas");
-    const toggleBtn = document.getElementById("snow-toggle");
-    const toggleLabel = toggleBtn ? toggleBtn.querySelector(".snow-toggle-label") : null;
+  function setupFireflies() {
+    const canvas = document.getElementById("firefly-canvas");
+    const toggleBtn = document.getElementById("ambient-toggle");
+    const toggleLabel = toggleBtn ? toggleBtn.querySelector(".ambient-toggle-label") : null;
     if (!canvas) return;
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const savedPref = localStorage.getItem("drita-snow");
+    const savedPref = localStorage.getItem("drita-fireflies");
     let enabled = savedPref !== null ? savedPref === "on" : !prefersReduced;
     let animId = null;
-    let flakes = [];
+    let flies = [];
+
+    function createFly() {
+      const warm = Math.random() < 0.65;
+      return {
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: 1.2 + Math.random() * 2.1,
+        vx: (Math.random() - 0.5) * 0.28,
+        vy: -0.08 - Math.random() * 0.22,
+        phase: Math.random() * Math.PI * 2,
+        pulseSpeed: 0.014 + Math.random() * 0.02,
+        color: warm ? [245, 205, 115] : [80, 225, 175],
+      };
+    }
 
     function resize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -152,42 +190,35 @@
       canvas.height = Math.floor(window.innerHeight * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.min(90, Math.max(36, Math.floor(window.innerWidth / 18)));
-      flakes = Array.from({ length: count }, () => createFlake(true));
-    }
-
-    function createFlake(randomY) {
-      const r = 1.1 + Math.random() * 2.5;
-      return {
-        x: Math.random() * window.innerWidth,
-        y: randomY ? Math.random() * window.innerHeight : -10,
-        r,
-        vy: 0.35 + Math.random() * 0.75 + r * 0.12,
-        vx: (Math.random() - 0.5) * 0.35,
-        swayAmp: 0.2 + Math.random() * 0.5,
-        swayPhase: Math.random() * Math.PI * 2,
-        opacity: 0.25 + Math.random() * 0.5,
-      };
+      const count = Math.min(48, Math.max(20, Math.floor(window.innerWidth / 34)));
+      flies = Array.from({ length: count }, createFly);
     }
 
     function draw() {
       if (!enabled) return;
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
-      for (const f of flakes) {
-        f.swayPhase += 0.012;
-        f.x += f.vx + Math.sin(f.swayPhase) * f.swayAmp;
+      for (const f of flies) {
+        f.phase += f.pulseSpeed;
+        f.x += f.vx + Math.sin(f.phase * 0.7) * 0.18;
         f.y += f.vy;
 
-        if (f.y > window.innerHeight + 10) {
-          Object.assign(f, createFlake(false));
+        if (f.y < -12) {
+          f.y = window.innerHeight + 12;
+          f.x = Math.random() * window.innerWidth;
         }
-        if (f.x < -10) f.x = window.innerWidth + 10;
-        if (f.x > window.innerWidth + 10) f.x = -10;
+        if (f.x < -12) f.x = window.innerWidth + 12;
+        if (f.x > window.innerWidth + 12) f.x = -12;
 
+        const alpha = 0.14 + (Math.sin(f.phase) * 0.5 + 0.5) * 0.52;
+        const [r, g, b] = f.color;
+
+        const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 4.5);
+        grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${alpha})`);
+        grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+        ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(225, 243, 255, ${f.opacity})`;
+        ctx.arc(f.x, f.y, f.r * 4.5, 0, Math.PI * 2);
         ctx.fill();
       }
 
@@ -196,8 +227,8 @@
 
     function applyState() {
       if (toggleBtn) toggleBtn.setAttribute("aria-pressed", String(enabled));
-      if (toggleLabel) toggleLabel.textContent = enabled ? "Snø: På" : "Snø: Av";
-      canvas.classList.toggle("snow-hidden", !enabled);
+      if (toggleLabel) toggleLabel.textContent = enabled ? "Ildfluer: På" : "Ildfluer: Av";
+      canvas.classList.toggle("ambient-hidden", !enabled);
 
       if (enabled) {
         if (!animId) animId = requestAnimationFrame(draw);
@@ -214,7 +245,7 @@
     if (toggleBtn) {
       toggleBtn.addEventListener("click", () => {
         enabled = !enabled;
-        localStorage.setItem("drita-snow", enabled ? "on" : "off");
+        localStorage.setItem("drita-fireflies", enabled ? "on" : "off");
         applyState();
       });
     }
@@ -223,7 +254,7 @@
   }
 
   setupCopyButtons();
-  setupSnowfall();
+  setupFireflies();
   fetchInfo();
   setInterval(fetchInfo, 30000);
 })();

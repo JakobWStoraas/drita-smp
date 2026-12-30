@@ -1,13 +1,13 @@
-name = "Drita Jule SMP"
+name = "Drita SMP"
 author = "Jakob & Venner"
-version = "1.0.0"
-description = "Koselig Jule-SMP med evig vinter (unntatt ørken/savanne), juledekor, Tectonic-fjell og QoL for Minecraft 26.3"
+version = "2.0.0"
+description = "Forever World SMP med ekte 4 årstider (Serene Seasons), Tectonic-fjell, Nullscape End, Tom's Simple Storage, Macaw's byggemods, spillerbutikker, brygging og QoL for Minecraft 26.3"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "fb189112fbcd3c4c8f4e18ae59efb070e45dc76ffdd0aa5883e9be96d3b0b4ca"
+hash = "e18da0d1b2e65f9d3083fdb4caea8c24d7f548402baa947cc9ffefb38dbff0a8"
 
 [versions]
 fabric = "0.20.1"

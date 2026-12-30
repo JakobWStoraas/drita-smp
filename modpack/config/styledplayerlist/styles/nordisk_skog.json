@@ -1,0 +1,41 @@
+{
+  "style_name": "Nordisk Skog",
+  "update_tick_time": 10,
+  "list_header": {
+    "change_rate": 4,
+    "values": [
+      [
+        "",
+        "<gr:#34d399:#f5c56b:#34d399><bold>✦  DRITA SMP  ✦</bold></gr>",
+        "<color:#3b5c50><strikethrough>        </strikethrough></color> <color:#a7f3d0>%server:online%/%server:max_players% spillere pålogget</color> <color:#3b5c50><strikethrough>        </strikethrough></color>",
+        ""
+      ],
+      [
+        "",
+        "<gr:#f5c56b:#34d399:#f5c56b><bold>✦  DRITA SMP  ✦</bold></gr>",
+        "<color:#3b5c50><strikethrough>        </strikethrough></color> <color:#f5c56b>Forever World · v2.0</color> <color:#3b5c50><strikethrough>        </strikethrough></color>",
+        ""
+      ]
+    ]
+  },
+  "list_footer": {
+    "change_rate": 16,
+    "values": [
+      [
+        "",
+        "<gr:#10b981:#f5c56b:#10b981><strikethrough>                              </strikethrough></gr>",
+        "<color:#94b8a8>TPS:</color> %server:tps_colored% <color:#3b5c50>│</color> <color:#94b8a8>Ping:</color> <color:#34d399>%player:ping%ms</color> <color:#3b5c50>│</color> <color:#94b8a8>Tid:</color> <color:#ffffff>%world:time%</color>",
+        "<color:#34d399>mc.drita.no</color> <color:#3b5c50>·</color> <color:#f5c56b>mc.drita.no/map</color>",
+        ""
+      ],
+      [
+        "",
+        "<gr:#10b981:#f5c56b:#10b981><strikethrough>                              </strikethrough></gr>",
+        "<color:#94b8a8>Verden:</color> <color:#a7f3d0>%world:name%</color> <color:#3b5c50>│</color> <color:#94b8a8>Spilletid:</color> <color:#f5c56b>%player:playtime%</color>",
+        "<color:#34d399>mc.drita.no</color> <color:#3b5c50>·</color> <color:#94b8a8>Bytt stil:</color> <color:#a7f3d0>/spl switch</color>",
+        ""
+      ]
+    ]
+  },
+  "hidden_in_commands": false
+}

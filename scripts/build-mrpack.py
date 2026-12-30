@@ -148,13 +148,15 @@ def main():
 
     # 2. Eksponer .mrpack-filen i dist/
     DIST_DIR.mkdir(parents=True, exist_ok=True)
-    mrpack_path = DIST_DIR / f"Drita-Jule-SMP-{version}.mrpack"
+    pack_name = pack_meta.get("name", "Drita SMP")
+    slug_name = re.sub(r"[^A-Za-z0-9]+", "-", pack_name).strip("-") or "Drita-SMP"
+    mrpack_path = DIST_DIR / f"{slug_name}-{version}.mrpack"
 
     mrpack_index = {
         "formatVersion": 1,
         "game": "minecraft",
         "versionId": version,
-        "name": pack_meta.get("name", "Drita Jule SMP"),
+        "name": pack_name,
         "summary": pack_meta.get("description", ""),
         "files": mrpack_files,
         "dependencies": {

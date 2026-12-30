@@ -1,0 +1,19 @@
+[time_settings]
+	# 24000 ticks = 20 minutter per Minecraft-dag
+	day_duration = 24000
+	# 24 MC-dager per under-sesong = 72 MC-dager (~24 timer spilletid) per årstid
+	sub_season_duration = 24
+	# 1 = Early Spring (Starter våren etter jul!)
+	starting_sub_season = 1
+	# Årstiden stopper når ingen er pålogget
+	progress_season_while_offline = false
+
+[weather_settings]
+	generate_snow = true
+	generate_ice = true
+	change_weather_frequency = true
+
+[aesthetic_settings]
+	change_grass_color = true
+	change_foliage_color = true
+	change_birch_color = true

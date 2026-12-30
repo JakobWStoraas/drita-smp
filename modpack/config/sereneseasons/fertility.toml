@@ -1,0 +1,6 @@
+[general]
+	# Skrur av sesong-begrensning på avlinger slik at alle farmer fungerer hele året i Forever World
+	seasonal_crops = false
+	crop_tooltips = false
+	out_of_season_crop_behavior = 0
+	underground_fertility_level = 48

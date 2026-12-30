@@ -53,12 +53,24 @@ file = "config/PaginatedAdvancements.json5"
 hash = "3a1c71d2011cac176e00697237148ee882393b19394374862f8025f129d4c5a2"
 
 [[files]]
+file = "config/polymer/auto-host.json"
+hash = "8dba5d71ddbaeabdbad32316ba96acd47992b3644e830f5bc57cf9e419879afc"
+
+[[files]]
 file = "config/reeses_sodium_options.json"
 hash = "6dbf38d3c870c6f03539f7ea8150833b41f89a6ca5b86bcd3ff0ef19d881fc83"
 
 [[files]]
 file = "config/rrls.toml"
 hash = "3630be880dc7f037238b7e6347201d4f716ffc7e16db0a1498ef2f775cf8f5be"
+
+[[files]]
+file = "config/sereneseasons/fertility.toml"
+hash = "4454ad6901aaed6d9b92d2baa9158660acfaeeb841f83ccfcca2e49d5a2ea2cd"
+
+[[files]]
+file = "config/sereneseasons/seasons.toml"
+hash = "ebe3533be7aeec2ed3d4ac6a09311af2650d7f162709494b3b71bf162b4e4299"
 
 [[files]]
 file = "config/sodium-extra-options.json"
@@ -70,27 +82,23 @@ hash = "4773ede8076bdbcfb6b8ea3de058a56120aa7438ee6b25de297c10aa8f5ce393"
 
 [[files]]
 file = "config/styledplayerlist/config.json"
-hash = "56a220920035fa5a12c6ebee47918ef45b621cf33349b160aac85a62d3f4ae71"
+hash = "9bdf77c29f1c11c28520c765205adf403365945e302176029ca80ceca8cfcf51"
 
 [[files]]
-file = "config/styledplayerlist/styles/jule_lys.json"
-hash = "a295c5014408323adfe356f96332363b5361ace16bcf520b81f2bde228737023"
+file = "config/styledplayerlist/styles/fjell.json"
+hash = "b4ff81128b81b3c27f726c3898b57900f0340ef8793c8ce52518fc9290a43695"
 
 [[files]]
 file = "config/styledplayerlist/styles/minimal.json"
-hash = "67010bf4ebe8136ded892e0d38ac20cecabec3eef337fda798d1ef25bb18f565"
+hash = "d4dc368916a00ef580e83ff7d724c1c30ab9883f31ef594d2a3401309dcfdf25"
 
 [[files]]
-file = "config/styledplayerlist/styles/nisse.json"
-hash = "bf268e445e1ed0190def4b4328af2b96474675ebdf9be2122fecf27570a11bd9"
+file = "config/styledplayerlist/styles/nordisk_skog.json"
+hash = "5f4754e68d13582e8ecc7ea66fbd1acd8db3ead1db30975cf01566112fc432be"
 
 [[files]]
 file = "config/styledplayerlist/styles/nordlys.json"
-hash = "70630c3a3e9e361951bac02fa55c56457cbd4a8b6c315d2725912e81a4751925"
-
-[[files]]
-file = "config/styledplayerlist/styles/snofall.json"
-hash = "f21dde583b0b42880c1540b6d8689c93bce27e32b3afe91412d5f5499979bda5"
+hash = "c2531ea40acb3316d760d253e8b76bacfab258a3f2e659d2ff4df171b2f322df"
 
 [[files]]
 file = "config/veinminer.json"
@@ -102,7 +110,7 @@ hash = "687b819a8460e02ef774d4eeb8a1f21d3c7c72bdfb5ab8f557f1db1e07cac855"
 
 [[files]]
 file = "icon.png"
-hash = "9664bfbe6ae1ece1787199a4ba97d5fee1d218575168c2c9cd4fc514047dde81"
+hash = "c4571b518c2fb0e8287e234688f643308d991ea356af49d44dacc8313b3626d8"
 
 [[files]]
 file = "mods/3dskinlayers.pw.toml"
@@ -155,6 +163,11 @@ hash = "643a4a73f368f026f62480ae6cd1c05a804e344852790294c3c035a109e985db"
 metafile = true
 
 [[files]]
+file = "mods/brewery.pw.toml"
+hash = "fd9f927d22f195ebad4585d18357c357fd36b562914327f44d3a63cc40725d1f"
+metafile = true
+
+[[files]]
 file = "mods/c2me-fabric.pw.toml"
 hash = "34336c8ef1af28347dcd8d60d87ad2413b185abc64489dfa10ab903557de95a0"
 metafile = true
@@ -162,6 +175,11 @@ metafile = true
 [[files]]
 file = "mods/capes.pw.toml"
 hash = "8b37f5970841fd45b17d12f24c0f3606a77c5e0c8c783556e6a9ae2904f4f655"
+metafile = true
+
+[[files]]
+file = "mods/carry-on.pw.toml"
+hash = "044d141e8dec729a113c9f599256edfeae0b9b32e3581fa055588e8e2204dffb"
 metafile = true
 
 [[files]]
@@ -177,6 +195,11 @@ metafile = true
 [[files]]
 file = "mods/cloth-config.pw.toml"
 hash = "032e11c21e9bc78e19dfe48bc8cdfdc71a5d6cd2d13f85a28a31519a94377aae"
+metafile = true
+
+[[files]]
+file = "mods/clumps.pw.toml"
+hash = "4106fe6d3f1835d90824dbab052d37b893be2aa53b7d460d4b1af8e37b369c39"
 metafile = true
 
 [[files]]
@@ -215,10 +238,6 @@ hash = "d4a6e07c85a5fdba82af775153e3c4ee07a371b09c1306db9349a3163434e78f"
 metafile = true
 
 [[files]]
-file = "mods/drita-jule-winter-26.3.jar"
-hash = "158c6e8edb72e18911669995f90b42c2671a5bf44873eab422a0be5a24360ee9"
-
-[[files]]
 file = "mods/dungeons-and-taverns.pw.toml"
 hash = "dd3c57a26c0888c2f2df392d80a10a13c7adcc6ea42e6e817c2e94d54c095d17"
 metafile = true
@@ -251,6 +270,11 @@ metafile = true
 [[files]]
 file = "mods/entitytexturefeatures.pw.toml"
 hash = "a50677e5695f8e4f4e543605f62d4a8d48b416225c4ff019044306ba722dcb53"
+metafile = true
+
+[[files]]
+file = "mods/explorify.pw.toml"
+hash = "1117b023f2df79eb23964624337c2c31cc472716e4ea81c49801609ba8f76108"
 metafile = true
 
 [[files]]
@@ -289,6 +313,16 @@ hash = "96a70c005dbcfc6604734069cf79864b490b281469ddbd1d3778885a496eb26c"
 metafile = true
 
 [[files]]
+file = "mods/friends-and-foes.pw.toml"
+hash = "d61ae2b7c6120a5c86b60087c29af773d7cdeee27d6e58a40ccef71727024f36"
+metafile = true
+
+[[files]]
+file = "mods/glitchcore.pw.toml"
+hash = "0dfec3cc1d0f13e1008584444fd364974a4e29e1528a1293c153074ca841218f"
+metafile = true
+
+[[files]]
 file = "mods/immediatelyfast.pw.toml"
 hash = "a3dc8591fdd24f9af8233970e891ebc1486ff92cd5188522d37795003d20b6df"
 metafile = true
@@ -311,6 +345,11 @@ metafile = true
 [[files]]
 file = "mods/jade.pw.toml"
 hash = "b9795de6e428e789865b930159ed7b1c9080a46bb9f6fa8bd2409305b53abbe4"
+metafile = true
+
+[[files]]
+file = "mods/jamlib.pw.toml"
+hash = "8c77a52a171baf1d3b8a669bb4b2cca701d1a6dcccc23e334ab7f4394cb3c66c"
 metafile = true
 
 [[files]]
@@ -349,6 +388,21 @@ hash = "f1c321da09047b09a04018519a17d87144cddc5e9fbbc45eda53e709752063e5"
 metafile = true
 
 [[files]]
+file = "mods/macaws-bridges.pw.toml"
+hash = "933cb22575ef9ebc554038aa9b4697bfcbcdcd27838824ca55cdd79396668586"
+metafile = true
+
+[[files]]
+file = "mods/macaws-doors.pw.toml"
+hash = "0b50e73150bba7b8a86de0eb8ecc4038323ff8fb68ff0350338c9f602655cd1f"
+metafile = true
+
+[[files]]
+file = "mods/macaws-fences-and-walls.pw.toml"
+hash = "a53123b3916f1125c2de81b3b18f74c491cce6b2a3ceb63f8649e57211417832"
+metafile = true
+
+[[files]]
 file = "mods/macaws-furniture.pw.toml"
 hash = "8ebf970e432a4b3ff62a63bf00655487e0b36b8f70ba7fe9bdb77a83aaa56741"
 metafile = true
@@ -356,6 +410,26 @@ metafile = true
 [[files]]
 file = "mods/macaws-holidays.pw.toml"
 hash = "f5b0ec701a06ee4b1b7b4de511dfb427b26b9bd0afe7d73382df746a2edff88d"
+metafile = true
+
+[[files]]
+file = "mods/macaws-lights-and-lamps.pw.toml"
+hash = "75a058ecc9d14ca9ecaec94e6e201a2acf3700f478a1a2a1f468cc42267eb3e0"
+metafile = true
+
+[[files]]
+file = "mods/macaws-paths-and-pavings.pw.toml"
+hash = "b109a33ea32254799bdd5ab51146fdfafdd58bf4f30d4959cd28d09eee5e3d22"
+metafile = true
+
+[[files]]
+file = "mods/macaws-roofs.pw.toml"
+hash = "dbe733436c6e670d2dfb75955876be7607c4f800691b8995c855aeffa4f4fe64"
+metafile = true
+
+[[files]]
+file = "mods/macaws-windows.pw.toml"
+hash = "45d9fa3721c7f06aec4ba1e0dcb6e0fa43e5a8f09f9827c4692a33c922cf338a"
 metafile = true
 
 [[files]]
@@ -404,6 +478,11 @@ hash = "fc538fb6b85cbb488991aada1f6201dee8c3b72628deabde2ad63dbc8e9330f4"
 metafile = true
 
 [[files]]
+file = "mods/nullscape.pw.toml"
+hash = "514f7ce8b690bce3d4badb066f7a495cf584d19159008507fed83386c7d684fb"
+metafile = true
+
+[[files]]
 file = "mods/open-parties-and-claims.pw.toml"
 hash = "fe3e618ad857edcee1ed64871ab69491fd6a9ee7b295e4b1627a70e4e0c6e801"
 metafile = true
@@ -434,8 +513,13 @@ hash = "8b734b953c028f608b33cb73e15512bdc5fd65bbbc791db0dee19adb4c5141ba"
 metafile = true
 
 [[files]]
+file = "mods/polydecorations.pw.toml"
+hash = "aa04914353199e2fb8914fde44ded9057209b830673df82b2c4c85bc21a2f210"
+metafile = true
+
+[[files]]
 file = "mods/polymer.pw.toml"
-hash = "d0966043b45af4510a25bc3cacb542200eeb08328b1bc24317204274116e4f23"
+hash = "38dc21161f91db2cfff13c2f59acc4992dfcbf23bb717e66d5374965ed840ca5"
 metafile = true
 
 [[files]]
@@ -454,8 +538,18 @@ hash = "270c7780641975f2ec75ca66e4fcb8a5490feee49b5a72ca70144731f8c1a01f"
 metafile = true
 
 [[files]]
+file = "mods/rightclickharvest.pw.toml"
+hash = "1450b46873bc26655f344a44c7b25351e281c554f693d6000d6cc8f0eef8c777"
+metafile = true
+
+[[files]]
 file = "mods/rrls.pw.toml"
 hash = "0026490fbc95eadd3506ddcce028e8819bf189a6ffa2b0318e2cddb770d7d885"
+metafile = true
+
+[[files]]
+file = "mods/serene-seasons.pw.toml"
+hash = "f7b3de2378fc6cc75996418d45c1e0cfb28c4dec578b4ecb5544a8d538cfb485"
 metafile = true
 
 [[files]]
@@ -509,6 +603,16 @@ hash = "029e1fdb62bc1a5e9c79fbffd6547c37d244821e61eb13dd6592e61342ccca37"
 metafile = true
 
 [[files]]
+file = "mods/structory.pw.toml"
+hash = "dc8ae81f398771f86b071cceccc2a97c00abf353b8cb4149613131daf5c0fea5"
+metafile = true
+
+[[files]]
+file = "mods/styled-chat.pw.toml"
+hash = "1f631866bfa17846a745b94a5016b485cc7d93314c7bb0bd3fca34ee3aadf77f"
+metafile = true
+
+[[files]]
 file = "mods/styled-player-list.pw.toml"
 hash = "d5c165f73e28f584926c45db50e5349934d8d0e412ccbc7948f13f1adb8125ce"
 metafile = true
@@ -516,6 +620,11 @@ metafile = true
 [[files]]
 file = "mods/tectonic.pw.toml"
 hash = "31a4e277776326d5c1920f29c0bba4edbc7eb21cae706aedd37c7d19f17afa19"
+metafile = true
+
+[[files]]
+file = "mods/toms-storage.pw.toml"
+hash = "9de0dabf31fd2826d8c422f82cf6a42217303593f9f8476c6fe31dbc738ce037"
 metafile = true
 
 [[files]]
@@ -541,6 +650,11 @@ metafile = true
 [[files]]
 file = "mods/universal-graves.pw.toml"
 hash = "d6161981f7223c2166a385e8b5f085244b1f1ae48df198874f39e677103f2074"
+metafile = true
+
+[[files]]
+file = "mods/universal-shops.pw.toml"
+hash = "0e4c13bee07f49f0acbfd266b34607959872f6067b19ae30eb737f1f520e6802"
 metafile = true
 
 [[files]]

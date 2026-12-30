@@ -352,7 +352,7 @@ def open_local_ssh_terminal() -> dict:
     try:
         if os.name == "nt":
             subprocess.Popen(
-                ["cmd", "/c", "start", "Drita Jule SMP - SSH", "powershell", "-NoExit", "-Command", ssh_cmd],
+                ["cmd", "/c", "start", "Drita SMP - SSH", "powershell", "-NoExit", "-Command", ssh_cmd],
                 shell=False,
             )
             return {"ok": True, "stdout": "Åpnet nytt PowerShell SSH-vindu!"}
@@ -361,32 +361,50 @@ def open_local_ssh_terminal() -> dict:
         return {"ok": False, "stderr": str(exc)}
 
 
+def get_latest_backup_info() -> dict:
+    rdir = CFG.get("remote_dir", "~/drita-jule-smp/server")
+    cmd = (
+        f"FILE=$(ls -1t {rdir}/backups/*.tgz 2>/dev/null | head -n 1); "
+        "if [ -n \"$FILE\" ]; then "
+        "  SIZE=$(stat -c '%s' \"$FILE\" 2>/dev/null || echo 0); "
+        "  printf '%s|%s\\n' \"$FILE\" \"$SIZE\"; "
+        "fi"
+    )
+    res = run_ssh(cmd, timeout=15)
+    if not res["ok"] or not res["stdout"]:
+        return {"ok": False, "error": "Fant ingen backup-fil (.tgz) på serveren ennå."}
+    parts = res["stdout"].splitlines()[0].split("|")
+    if len(parts) < 2 or not parts[0]:
+        return {"ok": False, "error": "Kunne ikke lese backup-filinfo."}
+    return {"ok": True, "path": parts[0], "name": os.path.basename(parts[0]), "size": int(parts[1])}
+
+
 HTML_PAGE = r"""<!DOCTYPE html>
 <html lang="no">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Drita Jule SMP – Server Dashboard</title>
+<title>Drita SMP – Forever World Dashboard</title>
 <link rel="icon" type="image/png" href="/icon.png" />
 <style>
   :root {
-    --bg: #08101c;
-    --bg2: #0f1b2e;
-    --card: rgba(18, 31, 52, 0.85);
-    --border: rgba(148, 197, 255, 0.16);
-    --text: #eef6ff;
-    --muted: #93abc9;
-    --ice: #5ce1ff;
+    --bg: #06100e;
+    --bg2: #0c1d18;
+    --card: rgba(13, 31, 26, 0.86);
+    --border: rgba(110, 231, 183, 0.16);
+    --text: #effcf7;
+    --muted: #93b8aa;
+    --ice: #34d399;
     --green: #3ddc97;
     --red: #ff5c72;
-    --gold: #ffd166;
+    --gold: #f5c56b;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    background: radial-gradient(circle at 15% 0%, #162b4d 0%, var(--bg) 55%),
-                radial-gradient(circle at 90% 10%, #2a1220 0%, transparent 40%);
+    background: radial-gradient(circle at 15% 0%, #11342a 0%, var(--bg) 55%),
+                radial-gradient(circle at 90% 10%, #262111 0%, transparent 40%);
     color: var(--text);
     min-height: 100vh;
   }
@@ -482,7 +500,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
     <div class="brand">
       <img src="/icon.png" alt="Drita" />
       <div>
-        <h1>Drita Jule SMP – Admin Dashboard</h1>
+        <h1>Drita SMP – Forever World Dashboard</h1>
         <div class="sub" id="sub-host">Kobler til Oracle Cloud...</div>
       </div>
     </div>
@@ -521,13 +539,23 @@ HTML_PAGE = r"""<!DOCTYPE html>
     <div class="card">
       <h2>Server-styring & Hurtigknapper</h2>
 
-      <div class="label-sm">Drift & Oppdatering</div>
+      <div class="label-sm">Drift &amp; Backup (Forever World)</div>
       <div class="btn-group">
         <button class="btn btn-gold" onclick="doAction('restart', 'Starter Minecraft på nytt...')">🔄 Restart MC</button>
         <button class="btn btn-green" onclick="doAction('start', 'Starter Minecraft...')">▶️ Start MC</button>
         <button class="btn btn-red" onclick="doAction('stop', 'Stopper Minecraft...', true)">⏹️ Stopp MC</button>
-        <button class="btn btn-ice" onclick="doAction('deploy', 'Henter siste fra GitHub og oppdaterer containere...', true)">🚀 Git Pull & Oppdater</button>
+        <button class="btn btn-ice" onclick="doAction('deploy', 'Henter siste fra GitHub og oppdaterer containere...', true)">🚀 Git Pull &amp; Oppdater</button>
         <button class="btn" onclick="doAction('backup', 'Kjører manuell backup nå...')">💾 Ta Backup nå</button>
+        <a class="btn btn-green" href="/api/download-backup" onclick="showToast('Starter nedlasting av siste verdens-backup til PC...')">📥 Last ned Backup til PC</a>
+      </div>
+
+      <div class="label-sm">Årstider (Serene Seasons)</div>
+      <div class="btn-group">
+        <button class="btn" onclick="sendRcon('season get')">📅 Vis årstid</button>
+        <button class="btn btn-green" onclick="sendRcon('season set early_spring')">🌱 Vår</button>
+        <button class="btn btn-gold" onclick="sendRcon('season set mid_summer')">☀️ Sommer</button>
+        <button class="btn" onclick="sendRcon('season set mid_autumn')">🍂 Høst</button>
+        <button class="btn btn-ice" onclick="sendRcon('season set mid_winter')">❄️ Vinter</button>
       </div>
 
       <div class="label-sm">Chunky, BlueMap & Ytelse</div>
@@ -942,6 +970,47 @@ class AdminHandler(BaseHTTPRequestHandler):
             self._send_json(get_player_history())
         elif parsed.path == "/api/motd":
             self._send_json(get_join_motd())
+        elif parsed.path == "/api/download-backup":
+            info = get_latest_backup_info()
+            if not info.get("ok"):
+                self._send_json(info, 404)
+                return
+            ssh_cmd = [
+                "ssh", "-n", "-i", CFG["key_path"],
+                "-o", "BatchMode=yes",
+                "-o", "StrictHostKeyChecking=accept-new",
+                f"{CFG['user']}@{CFG['host']}",
+                f"cat {shlex.quote(info['path'])}",
+            ]
+            proc = subprocess.Popen(
+                ssh_cmd,
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.DEVNULL,
+                creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
+            )
+            try:
+                self.send_response(200)
+                self.send_header("Content-Type", "application/gzip")
+                self.send_header("Content-Disposition", f'attachment; filename="{info["name"]}"')
+                if info["size"] > 0:
+                    self.send_header("Content-Length", str(info["size"]))
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                assert proc.stdout is not None
+                while True:
+                    chunk = proc.stdout.read(256 * 1024)
+                    if not chunk:
+                        break
+                    self.wfile.write(chunk)
+            except (BrokenPipeError, ConnectionResetError):
+                pass
+            finally:
+                proc.terminate()
+                try:
+                    proc.wait(timeout=5)
+                except Exception:
+                    proc.kill()
         elif parsed.path == "/api/logs":
             qs = parse_qs(parsed.query)
             container = qs.get("container", ["drita-jule-smp"])[0]
