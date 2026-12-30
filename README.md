@@ -1,40 +1,39 @@
-# 🎄 Drita Jule SMP (Minecraft 26.3 Fabric)
+# 🌲 Drita SMP 2.0 — Forever World (Minecraft 26.3 Fabric)
 
-Velkommen til repoet for **Drita Jule SMP** – en skreddersydd jule-modpack, nettside og server-infrastruktur for **Minecraft Java Edition 26.3 (Wilderness Bound)** på **Fabric** (`0.20.1`).
+Velkommen til repoet for **Drita SMP** – vår Forever World modpack, nettside (`https://mc.drita.no`), BlueMap 3D-kart (`https://mc.drita.no/map`) og server-infrastruktur for **Minecraft Java Edition 26.3 (Wilderness Bound)** på **Fabric** (`0.20.1`).
 
-Prosjektet er bygget for å kunne redigeres sømløst på både **Mac** og **stasjonær PC (Windows)** via GitHub, og inneholder en ferdig `.mrpack`-fil som vennene dine bare kan dra rett inn i **Modrinth App**.
+Prosjektet er bygget for å kunne redigeres sømløst på både **Mac** og **stasjonær PC (Windows)** via GitHub, og produserer en 100 % Modrinth-kompatibel `.mrpack`-fil (klar for **Unlisted**-publisering på Modrinth med 1-klikks oppdateringer i Modrinth App).
 
 ---
 
 ## 📁 Mappestruktur
 
-- **[`dist/Drita-Jule-SMP-1.0.0.mrpack`](dist/Drita-Jule-SMP-1.0.0.mrpack)** – Den ferdige Modrinth-modpacken! Send denne til vennene dine eller la nettsiden servere den automatisk.
+- **[`dist/Drita-SMP-2.0.0.mrpack`](dist/Drita-SMP-2.0.0.mrpack)** – Den ferdige Modrinth-modpacken (v2.0.0 med Serene Seasons, Tom's Simple Storage, Macaw's Suite, Nullscape, Friends&Foes, Universal Shops, Brewery m.m.).
 - **[`modpack/`](modpack/)** – Packwiz-prosjektet (`pack.toml`, `index.toml`, `mods/*.pw.toml`, `shaderpacks/*.pw.toml` og `config/`).
-- **[`modpack/mods/drita-jule-winter-26.3.jar`](modpack/mods/drita-jule-winter-26.3.jar)** – Vår skreddersydde vinter-mod/datapack som legger snø og is i alle vanlige biomer, men **lar ørken, savanne og badlands forbli tørre og varme**!
-- **[`web/`](web/)** – Nettsiden for `https://mc.drita.no` med live serverstatus, ett-klikks kopiering av serveradresse, automatisk nedlasting av siste `.mrpack` fra `dist/`, Modrinth-guide, hurtigtaster og serverregler.
-- **[`server/`](server/)** – Nøkkelferdig Docker Compose-oppsett (`itzg/minecraft-server` + automatisk nattlig backup + nettside med Caddy HTTPS) for **Oracle Cloud Always Free** eller **Hetzner Cloud**.
-- **[`scripts/build-mrpack.py`](scripts/build-mrpack.py)** – Kryssplattform Python-skript (fungerer på både Mac og Windows uten ekstra installasjoner) som gjenbygger `.mrpack`-filen når du endrer noe i `modpack/`.
+- **[`server/datapacks/drita-woodcutting-26.3.zip`](server/datapacks/drita-woodcutting-26.3.zip)** – Server-side datapack med 442 woodcutting-oppskrifter i Stonecutter.
+- **[`web/`](web/)** – Nettsiden for `https://mc.drita.no` med live serverstatus, ett-klikks kopiering av serveradresse, Modrinth/direct `.mrpack`-nedlasting, 3D-kart, hurtigtaster og serverregler.
+- **[`server/`](server/)** – Docker Compose-oppsett (`itzg/minecraft-server:java25` + `itzg/mc-backup` + nettside med Caddy HTTPS) for **Oracle Cloud Always Free** (PAYG, 0 kr/mnd).
+- **[`scripts/build-mrpack.py`](scripts/build-mrpack.py)** – Kryssplattform Python-skript som gjenbygger `.mrpack`-filen når du endrer noe i `modpack/`.
+- **[`scripts/drita-admin.py`](scripts/drita-admin.py)** – Lokalt Admin Dashboard for Windows/Mac over SSH (status, RCON, logs, Join-MOTD, Serene Seasons, og 1-klikks nedlasting av verdens-backup til PC).
 
 ---
 
 ## 🎮 Slik installerer du (og vennene dine) modpacken i Modrinth App
 
 1. Åpne **Modrinth App** (på Mac eller PC).
-2. Klikk på **`+` (Create new profile)** i menyen til venstre.
-3. Velg fanen **Import from file** og velg filen:
-   `dist/Drita-Jule-SMP-1.0.0.mrpack`
-4. Modrinth laster automatisk ned Minecraft `26.3`, Fabric `0.20.1`, alle mods, shaders og konfigurasjoner!
+2. Installer via Modrinth-linken på `https://mc.drita.no` (for 1-klikks automatisk oppdatering fremover), **eller** klikk `+` → **Import from file** og velg `dist/Drita-SMP-2.0.0.mrpack`.
+3. Modrinth laster automatisk ned Minecraft `26.3`, Fabric `0.20.1`, alle mods, shaders og konfigurasjoner!
 
 ### Viktige Hurtigtaster i Spillet
 - **VeinMiner (Malm-årer):** Fungerer automatisk når du miner malm med hakke (bruk `/veinminer toggle` for å skru av/på).
 - **FallingTree (Trær):** Hugg nederste blokk på et tre med øks for å felle hele treet (hold **`Shift`** for én blokk).
+- **Carry On (Løfte kister/dyr):** Hold **`Shift` + høyreklikk** med tomme hender.
 - **Simple Voice Chat (Innstillinger & Mikrofon-test):** Trykk **`V`** inne i spillet.
-- **Skru på/av Shaders (Complementary Reimagined):** Trykk **`K`** inne i spillet (eller gå inn på *Options -> Video Settings -> Shader Packs*).
+- **Skru på/av Shaders (Complementary Reimagined):** Trykk **`K`** inne i spillet.
 - **Verdenskart (Xaero's World Map):** Trykk **`M`** (høyreklikk for waypoints eller chunk-claims).
-- **Ryggsekk (Traveler's Backpack):** Trykk **`B`** *(Xaero's New Waypoint er skrudd av fra `B` for å unngå konflikt)*.
+- **Ryggsekk (Traveler's Backpack):** Trykk **`B`**.
 - **Zoom (Zoomify):** Hold inne **`C`** (scroll for mer zoom).
 - **Effortless Building:** Trykk **`Alt`** for byggemenyen i Survival.
-- **Zoom (Zoomify):** Hold inne **`C`**.
 
 ---
 

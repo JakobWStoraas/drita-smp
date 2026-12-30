@@ -364,7 +364,7 @@ def open_local_ssh_terminal() -> dict:
 def get_latest_backup_info() -> dict:
     rdir = CFG.get("remote_dir", "~/drita-jule-smp/server")
     cmd = (
-        f"FILE=$(ls -1t {rdir}/backups/*.tgz 2>/dev/null | head -n 1); "
+        f"FILE=$(ls -1t {rdir}/backups/*.tgz {rdir}/backups/*.tar.gz 2>/dev/null | head -n 1); "
         "if [ -n \"$FILE\" ]; then "
         "  SIZE=$(stat -c '%s' \"$FILE\" 2>/dev/null || echo 0); "
         "  printf '%s|%s\\n' \"$FILE\" \"$SIZE\"; "
@@ -372,7 +372,7 @@ def get_latest_backup_info() -> dict:
     )
     res = run_ssh(cmd, timeout=15)
     if not res["ok"] or not res["stdout"]:
-        return {"ok": False, "error": "Fant ingen backup-fil (.tgz) på serveren ennå."}
+        return {"ok": False, "error": "Fant ingen backup-fil (.tar.gz/.tgz) på serveren ennå."}
     parts = res["stdout"].splitlines()[0].split("|")
     if len(parts) < 2 or not parts[0]:
         return {"ok": False, "error": "Kunne ikke lese backup-filinfo."}
