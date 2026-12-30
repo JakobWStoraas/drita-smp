@@ -113,7 +113,7 @@ Point an **A-record** from your domain (e.g. `mc.yourdomain.com`) to your server
 
 ### 2. Clone & Configure Environment
 ```bash
-git clone https://github.com/JakobWStoraas/drita-jule-smp.git drita-smp
+git clone https://github.com/JakobWStoraas/drita-smp.git
 cd drita-smp/server
 cp .env.example .env
 nano .env
