@@ -1,13 +1,13 @@
 name = "Drita SMP"
 author = "Jakob & Venner"
-version = "2.0.0"
-description = "Forever World SMP med ekte 4 årstider (Serene Seasons), Tectonic-fjell, Nullscape End, Tom's Simple Storage, Macaw's byggemods, spillerbutikker, brygging og QoL for Minecraft 26.3"
+version = "2.0.1"
+description = "Forever World SMP med ekte 4 årstider (Serene Seasons), Sails & Airships (skip & luftskip), Tectonic-fjell, Nullscape End, Tom's Simple Storage, Macaw's byggemods, spillerbutikker, brygging og QoL for Minecraft 26.3"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "17dea95a0e58645e302170ceb8cd79b1766ac65539d3fe328f3c4a7932b354ec"
+hash = "d0b66a3445cad1a7838f0214069aaff5c510e8c5e91b3c10951731f86b8021c3"
 
 [versions]
 fabric = "0.20.1"

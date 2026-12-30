@@ -45,7 +45,7 @@ flowchart LR
 ### 1. Reproducible Modpack Pipeline (`modpack/` + `scripts/build-mrpack.py`)
 - **Declarative Packwiz Structure:** All 125+ mods, resource packs, and shaders are tracked as lightweight `.pw.toml` manifests pinned by SHA-512, SHA-1, and exact byte size.
 - **Zero-Dependency Builder:** [`scripts/build-mrpack.py`](scripts/build-mrpack.py) automatically fetches missing Modrinth metadata via the Modrinth REST API, updates SHA-256 hashes in `index.toml` & `pack.toml`, and packages a 100% Modrinth-compliant `.mrpack` (zero unverified override JARs, ready for Modrinth Unlisted/Public hosting with 1-click client updates).
-- **Curated Gameplay Stack (MC 26.3 Fabric):** *Serene Seasons* (4 dynamic seasons), *Tectonic*, *Nullscape* (End overhaul), *Tom's Simple Storage*, *Macaw's Building Suite*, *Farmer's Delight*, *Simple Voice Chat*, *Universal Shops*, *Brewery*, *PolyDecorations* + *Polydex* (server-side Polymer with AutoHost), *Open Parties and Claims*, *Ledger*, *spark*, *Chunky*, *BlueMap*, plus *Sodium / Lithium / Iris / Distant Horizons / C2ME*.
+- **Curated Gameplay Stack (MC 26.3 Fabric):** *Serene Seasons* (4 dynamic seasons), *Sails and Airships* (block-based ships, submarines & airships), *Tectonic*, *Nullscape* (End overhaul), *Tom's Simple Storage*, *Macaw's Building Suite*, *Farmer's Delight*, *Simple Voice Chat*, *Universal Shops*, *Brewery*, *PolyDecorations* + *Polydex* (server-side Polymer with AutoHost), *Open Parties and Claims*, *Ledger*, *spark*, *Chunky*, *BlueMap*, plus *Sodium / Lithium / Iris / Distant Horizons / C2ME*.
 - **Custom Server Datapack:** [`server/datapacks/drita-woodcutting-26.3.zip`](server/datapacks/drita-woodcutting-26.3.zip) adds 442 Stonecutter woodcutting recipes cleanly on the server side.
 
 ### 2. Zero-Dependency Public Web Portal (`web/`)
@@ -71,7 +71,7 @@ flowchart LR
 ├── admin/                  # Containerized mobile-first Admin PWA (Docker Socket + RCON)
 │   └── server.py
 ├── dist/                   # Built Modrinth .mrpack output & brand icon
-│   ├── Drita-SMP-2.0.0.mrpack
+│   ├── Drita-SMP-2.0.1.mrpack
 │   └── icon.png
 ├── modpack/                # Packwiz source (pack.toml, index.toml, *.pw.toml, configs)
 │   ├── config/             # Pre-configured mod & server configs (Serene Seasons, Polymer, etc.)

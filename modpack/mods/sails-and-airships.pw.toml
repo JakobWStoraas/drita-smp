@@ -1,0 +1,15 @@
+name = "Sails and Airships: Block-Based Ships"
+filename = "sailsandairships-1.0.8+26.3.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/i2NMqEAG/versions/pFe6kyv1/sailsandairships-1.0.8%2B26.3.jar"
+hash-format = "sha512"
+hash = "862f4d576e472b288792514d4959971e1ff5127cd958739d3167bbac9175f75fc2fdb864dff4c68700b5d58a97e3035eda92d3cf75730660a353c76a047ff518"
+sha1 = "ea07a1980bb67a85eb3d84539c00cacb92706cb6"
+size = 1516697
+
+[update]
+[update.modrinth]
+mod-id = "i2NMqEAG"
+version = "pFe6kyv1"

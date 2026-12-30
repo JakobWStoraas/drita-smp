@@ -18,7 +18,7 @@ services:
 
       # --- Modrinth Modpack installation directly from dist/.mrpack ---
       TYPE: "MODRINTH"
-      MODRINTH_MODPACK: "/modpacks/Drita-SMP-2.0.0.mrpack"
+      MODRINTH_MODPACK: "/modpacks/Drita-SMP-2.0.1.mrpack"
 
       # --- Memory & JVM tuning (adjust MC_MEMORY in server/.env) ---
       MEMORY: "${MC_MEMORY:-12G}"
@@ -26,7 +26,7 @@ services:
 
       # --- Server properties ---
       SERVER_NAME: "${SERVER_NAME:-Drita SMP}"
-      MOTD: "\u00a72\u2726 \u00a7a\u00a7lDRITA SMP \u00a7r\u00a72\u2726 \u00a78[\u00a7ev2.0.0\u00a78]\n\u00a77Forever World \u00a78\u00b7 \u00a7f4 \u00e5rstider, butikker & brygging"
+      MOTD: "\u00a72\u2726 \u00a7a\u00a7lDRITA SMP \u00a7r\u00a72\u2726 \u00a78[\u00a7ev2.0.1\u00a78]\n\u00a77Forever World \u00a78\u00b7 \u00a7f4 \u00e5rstider, skip & luftskip, butikker"
       ICON: "/modpacks/icon.png"
       OVERRIDE_ICON: "TRUE"
       DIFFICULTY: "normal"

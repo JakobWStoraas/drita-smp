@@ -557,6 +557,11 @@ hash = "0026490fbc95eadd3506ddcce028e8819bf189a6ffa2b0318e2cddb770d7d885"
 metafile = true
 
 [[files]]
+file = "mods/sails-and-airships.pw.toml"
+hash = "cf58ecc8052e07fccd19670ff65af905423f7b0e374b3d7e08a5e1327b625386"
+metafile = true
+
+[[files]]
 file = "mods/serene-seasons.pw.toml"
 hash = "f7b3de2378fc6cc75996418d45c1e0cfb28c4dec578b4ecb5544a8d538cfb485"
 metafile = true
