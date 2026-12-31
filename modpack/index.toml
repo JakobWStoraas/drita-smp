@@ -662,6 +662,11 @@ hash = "6a77e580bd063fdc8e0af93ae58b4f462214d96dd97f538549b17ab0a5f819f9"
 metafile = true
 
 [[files]]
+file = "mods/trinkets-elytra-support.pw.toml"
+hash = "cab25abf95398e7dfecd95849029a3cced8ff7efcd2b524a58b3b41a459bf2c8"
+metafile = true
+
+[[files]]
 file = "mods/trinkets-updated.pw.toml"
 hash = "fc7ea247e09905eacfd0f38d37603fc316c116201d0dfd5147a7b426ee67fd30"
 metafile = true
