@@ -1,0 +1,15 @@
+name = "Fixed Levels"
+filename = "fixed-levels-1.3.2+26.1.jar"
+side = "server"
+
+[download]
+url = "https://cdn.modrinth.com/data/CCDuht84/versions/qivsVhtp/fixed-levels-1.3.2%2B26.1.jar"
+hash-format = "sha512"
+hash = "212f07714e6ce7d3b8788700862709c41331a0c4f61156760ded34b0c0028eb0f9ee1538850938161b3e7d0ae539e82ad8d4d1c36bfe62bd5e3541ffe88feb3d"
+sha1 = "fab9b83992ad605e2122f8cb0ce2bcea3ecd3640"
+size = 97469
+
+[update]
+[update.modrinth]
+mod-id = "CCDuht84"
+version = "qivsVhtp"

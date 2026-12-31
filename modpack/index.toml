@@ -33,6 +33,10 @@ file = "config/fastquit.toml"
 hash = "17225e085e6759210cec7e829e00c8c90f9c5d38714835cb5da9c98398842f7d"
 
 [[files]]
+file = "config/fixed-levels.json5"
+hash = "599040323fe9680b7b7d715df0f05cac01046eca07705bc47ea41c47d8de6e20"
+
+[[files]]
 file = "config/iris.properties"
 hash = "5edb2781bff38c06d172dd7b3c4329a3db6b82d0c84c0595ceaa2a9c16bebf43"
 
@@ -309,6 +313,11 @@ metafile = true
 [[files]]
 file = "mods/ferrite-core.pw.toml"
 hash = "5a07ed1c8726173b89e1e26651dd6a5111969e6ce9649e6ecdb44d7b6bead20a"
+metafile = true
+
+[[files]]
+file = "mods/fixed-levels.pw.toml"
+hash = "12588285e05afc076ea0d1b7877133c59a5bf4d25fa69f922844ef8a31446d68"
 metafile = true
 
 [[files]]

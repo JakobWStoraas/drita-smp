@@ -1,0 +1,9 @@
+{
+  // Normal vanilla XP-kurve opp til level 30, men låst på maks 107 XP per level over 30!
+  "useCustomExpLevels": false,
+  "curveMode": false,
+  "baseXPForOneLevel": 30,
+  "curveModeMultiplier": 2,
+  "useExpCap": true,
+  "maxExpForNextLevel": 107
+}
